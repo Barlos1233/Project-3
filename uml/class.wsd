@@ -1,12 +1,27 @@
 @startuml class
+hide methods
+skinparam classAttributeIconSize 0
 
 class User {
-    email
-    name
-    creation_date
-    role
-    password
-    active
+    +id: int
+    +name: str
+    +email: str
+    +password_hash: str
+    +created_at: datetime
 }
 
+class Listing {
+    +id: int
+    +user_id: int
+    +title: str
+    +description: text
+    +category: str
+    +location: str
+    +date_lost: date
+    +status: str
+    +created_at: datetime
+    +updated_at: datetime
+}
+
+User "1" -- "0..*" Listing : owns
 @enduml
