@@ -1,1 +1,21 @@
-<!-- Planned registration page. UI and user-story behavior are not implemented. -->
+<!-- Account registration form. Author: Mason -->
+{% extends "base.html" %}
+{% block title %}Register | Campus Lost &amp; Found{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<form method="post">
+  {{ form.hidden_tag() }}
+  {% for field in [form.name, form.email, form.password] %}
+    <p>
+      {{ field.label }}<br>
+      {{ field() }}
+      {% for error in field.errors %}
+        <br><small role="alert">{{ error }}</small>
+      {% endfor %}
+    </p>
+  {% endfor %}
+  <p>Use a password between 8 and 128 characters.</p>
+  {{ form.submit() }}
+</form>
+<p>Already registered? <a href="{{ url_for('main.login') }}">Log in</a></p>
+{% endblock %}

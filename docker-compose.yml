@@ -7,6 +7,7 @@ services:
       - ./src:/app/src
     environment:
       FLASK_DEBUG: "1"
+      SECRET_KEY: ${SECRET_KEY:-local-development-only-change-me}
       DATABASE_URL: postgresql+psycopg://campus:development-only@db:5432/campus_lost_found
     depends_on:
       db:
