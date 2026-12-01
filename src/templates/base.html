@@ -1,1 +1,24 @@
-<!-- Planned shared page layout. UI and user-story behavior are not implemented. -->
+<!-- Shared layout for the account pages. Author: Mason -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus Lost &amp; Found{% endblock %}</title>
+</head>
+<body>
+  <header>
+    <p>Campus Lost &amp; Found</p>
+    <nav>
+      <a href="{{ url_for('main.register') }}">Register</a>
+      <a href="{{ url_for('main.login') }}">Log in</a>
+    </nav>
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}
+      <p role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
