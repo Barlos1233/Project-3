@@ -1,0 +1,16 @@
+@startuml US3
+actor User
+boundary "Presentation\n(route and form)" as Presentation
+control "Business logic\n(service)" as Service
+control "Data access\n(repository)" as Repository
+database PostgreSQL as Database
+
+User -> Presentation: Submit listing details
+Presentation -> Service: Validate and create listing
+Service -> Repository: Save listing for owner
+Repository -> Database: Insert listing
+Database --> Repository: Created listing
+Repository --> Service: Listing
+Service --> Presentation: Creation result
+Presentation --> User: Show catalog with new listing
+@enduml
