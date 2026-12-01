@@ -1,109 +1,336 @@
-# Overview
+# Campus Lost & Found — Project Plan
 
-Use this section to present the product vision, which is a clear statement of the overall goal and purpose of the product—what it aims to achieve, why it exists, and the target audience. Include a **use case diagram** that illustrates the main user interactions. This will give readers a clear and comprehensive overview of the project.
+## Mission
 
-# User Stories
+Campus Lost & Found provides students, faculty, and staff with a centralized
+platform to report, locate, and recover lost belongings on campus. Users can
+create lost item listings, browse reported items, and update listing status
+when items are found.
 
-Describe the **user stories** for the project, which are short, simple descriptions of a feature told from the perspective of the end user. Each **user story** should include clear **acceptance criteria** and a **point estimate**. The **user stories** must align with the **use case diagram** and should be labeled as US#1, US#2, and so on. 
+## Planned capabilities
 
-Use the following template when writing your **user stories**. 
+- Register, log in, and log out.
+- Create lost item listings and browse the campus catalog.
+- Edit or delete listings owned by the signed-in user.
+- Mark owned listings as found.
+- Store accounts and listings in PostgreSQL and display each listing's status.
 
-```
-As a [type of user], I want to [perform some task] so that I can [achieve some goal].
+These are project requirements and planned capabilities; implementation is
+not yet complete.
 
-Acceptance Criteria
+## Use case diagram
 
-Given that [context],
-When [action],
-Then [expected outcome].
-```
-
-# Product Backlog
-
-The backlog should have all user stories, including the ones that are optional. Assign a user value to each story using the following scale:
-
-3 = High value
-2 = Medium value
-1 = Low value
-
-Describe dependencies between user stories using their IDs (for example, US3 depends on US1). Fill out the table below. 
-
-| ID | Rank | User value | Story Points | Priority Score | Depends on | Type 
-| --- | --- | --- | --- | --- | --- | --- |
-| US1 | — | 1-3 | — | — | — | Required/Optional |
-
-Use the Fibonacci sequence for story point estimates (1, 2, 3, 5, 8, 13).
-
-Compute the Priority Score as:
-
-![pics/pic1.png](pics/pic1.png)
-
-The Priority Score is intended as a planning aid. 
-
-You may adjust the ranking when dependencies require a lower-ranked story to be completed first.
-
-# Sprint Planning 
-
-Sprint 0 is reserved for project planning activities such as defining the product vision, creating user stories, estimating story points, prioritizing the backlog, creating UML diagrams, setting up the repository, and configuring the development environment. No implementation work should be scheduled during Sprint 0.
-
-After the planning phase (Sprint 0), the project proceeds through 2-3 one-week sprints, with each sprint ending in a tagged release (v1, v2, etc.).
-
-Before writing any code, split the backlog across 2-3 sprints and record it below. Follow these rules:
-
-* Capacity: set your team's capacity in story points per sprint and justify it in one or two sentences (team size, hours available, course load). No sprint may exceed it.
-* Dependencies: a story can be in the same sprint as a story it depends on only if the plan shows the dependency finishing first; otherwise it goes in a later sprint.
-* Required first: all required stories must be planned for the sprints. Optional stories are planned only in space left over.
-* Priority: within those limits, higher-ranked stories go earlier.
-* Planned burndown: list the story points remaining at the start and after each planned sprint. "Points remaining after sprint" refers to the total number of story points still remaining in the backlog after all stories planned for that sprint have been completed.
-
-```
-Team capacity (story points per sprint): <your team's capacity>
-
-Justification (one or two sentences: team size, hours available, course load): <justification>
+```mermaid
+flowchart LR
+    CampusUser([Campus user])
+    subgraph CampusLostFound[Campus Lost & Found]
+        Register((Register account))
+        Auth((Log in / log out))
+        Browse((Browse listings))
+        Create((Create listing))
+        Manage((Edit / delete own listing))
+        Found((Mark own item found))
+    end
+    CampusUser --- Register
+    CampusUser --- Auth
+    CampusUser --- Browse
+    CampusUser --- Create
+    CampusUser --- Manage
+    CampusUser --- Found
 ```
 
-| Sprint | User stories (in order) | Story points planned | Points remaining after sprint | Dependencies checked (Y/N) |
-| --- | --- | --- | --- | --- |
-| Sprint 1 |  |  |  |  |
-| Sprint 2 |  |  |  |  |
-| Sprint 3 (optional) |  |  |  |  |
-| **Total** |  |  |  |  |
+PlantUML source: [uml/use-case.wsd](uml/use-case.wsd).
 
-# Sequence Diagram
+## User stories
 
-At least one implemented user story, unrelated to user registration or authentication, must be documented using a sequence diagram. A **sequence diagram** is a type of UML diagram that shows how objects interact in a particular scenario, emphasizing the order of messages exchanged between components over time. This helps visualize the flow of operations and the responsibilities of different parts of the system.
+### US1: Register an account (Required)
 
-# Model 
+As a campus member, I want to register an account so that I can create and
+manage lost item listings.
 
-Include a **class diagram** that clearly describes the **model classes** used in the project and their associations. A **class diagram** is a UML diagram that represents the structure of the system by showing its classes, their attributes, methods, and the relationships between them (such as inheritance, aggregation, or composition). This helps visualize how the data and logic are organized within the application.
+Acceptance criteria:
 
-The class diagram should include only the model/domain classes. Do not include framework classes, library classes, controllers, routes, test classes, or utility classes unless they are central to the domain model.
+1. A user can register using a name, email, and password.
+2. The email must be unique.
+3. All required fields must be completed.
+4. Passwords must be stored securely using hashing.
+5. Successful registration redirects the user to the login page.
+6. Invalid registration displays an appropriate error message.
 
-# Development Process
+### US2: Log in and log out (Required)
 
-Track all project tasks using GitHub Projects, Microsoft Teams, or another project management tool of your choice.
+As a registered user, I want to log in and log out so that I can securely
+manage my listings.
 
-* Use at least these columns: To Do, In Progress, In Review, Done.
-* Each user story should be represented by one or more GitHub Issues. Issue numbers should be referenced in commits and pull requests whenever applicable. If an issue is linked to a particular user story, reference it by its name. If an issue supports a particular user story, include the user story identifier in the issue title using the format US1: Description.
-* Move cards as work progresses, not all at once at the end of the sprint.
-* At the end of each sprint, add a screenshot of the board to the scrum folder (for example scrum/sprint_#/board.png).
-* Embed the latest burndown chart image below.
+Acceptance criteria:
 
-The burndown chart should display:
+1. Users can log in using a valid email and password.
+2. Incorrect credentials display an error.
+3. Successful login redirects the user to the homepage.
+4. Users can log out of their accounts.
+5. Unauthenticated users cannot create or modify listings.
 
-* Sprint dates on the x-axis
-* Remaining story points on the y-axis
-* An ideal burndown line
-* The actual burndown line
+### US3: Create a lost item listing (Required)
 
-As in Project 2, you should take notes on the major Scrum meetings: planning, daily scrums, review, and retrospective. These meetings are essential for tracking progress, identifying obstacles, and ensuring continuous improvement. Use the Scrum folder and the shared templates to record your notes in an organized and consistent manner.
+As a registered user, I want to create a lost item listing so that other
+campus members can help locate my belongings.
 
-# Testing 
+Acceptance criteria:
 
-In this section, share the results of the tests performed to verify the quality of the developed product, including the test coverage relative to the written code. Test coverage indicates how much of your code is exercised by tests, helping assess reliability. 
+1. Logged-in users can access a listing creation form.
+2. Users can enter an item name, description, category, location, and date lost.
+3. Required fields cannot be empty.
+4. The listing is stored in the database.
+5. New listings automatically receive a status of "Lost."
+6. The listing appears in the campus catalog.
 
-There is no minimum coverage requirement. However, clearly identify and describe at least one white-box test and one black-box test, and report the overall test coverage generated by Python's coverage tool.
+### US4: Browse lost item listings (Required)
 
-# Deployment 
+As a campus member, I want to browse lost item listings so that I can identify
+missing belongings.
 
-Provide clear instructions for running your web application using Docker commands.
+Acceptance criteria:
+
+1. Users can view all published listings.
+2. Each listing displays the item name, description, location, category, and date lost.
+3. Each listing displays whether the item is lost or found.
+4. Listings are displayed from newest to oldest.
+5. An appropriate message is displayed when no listings exist.
+
+### US5: Edit and delete a listing (Required)
+
+As a registered user, I want to edit or delete my lost item listings so that I
+can correct information or remove unnecessary listings.
+
+Acceptance criteria:
+
+1. Users can view their own listings.
+2. Users can edit information in their own listings.
+3. Changes are saved in the database.
+4. Users can delete their own listings.
+5. Users cannot edit or delete listings belonging to another user.
+
+### US6: Mark an item as found (Required)
+
+As a registered user, I want to mark my lost item as found so that other
+campus members know it is no longer missing.
+
+Acceptance criteria:
+
+1. Users can mark their own lost items as found.
+2. The item status changes from "Lost" to "Found."
+3. The updated status is saved in the database.
+4. The catalog displays the updated status.
+5. Users cannot change the status of another user's listings.
+
+## Product backlog
+
+Business value is on the provided 1–10 scale. The priority scores below are
+the team's proposed planning values; dependencies take precedence when
+scheduling work.
+
+| ID | User story | Type | Business value | Story points | Dependencies | Priority |
+| --- | --- | --- | ---: | ---: | --- | ---: |
+| US1 | Register account | Required | 10 | 3 | None | 10 |
+| US2 | Log in and log out | Required | 10 | 3 | US1 | 9 |
+| US3 | Create a lost item listing | Required | 10 | 3 | US2 | 8 |
+| US4 | Browse lost item listings | Required | 9 | 2 | US3 | 7 |
+| US5 | Edit and delete a listing | Required | 8 | 3 | US2, US3 | 6 |
+| US6 | Mark an item as found | Required | 9 | 2 | US2, US3 | 7 |
+| **Total** |  |  |  | **16** |  |  |
+
+## Sprint plan
+
+The sprint assignments below are the proposed plan. Team capacity and sprint
+dates still need to be confirmed in the planning ceremonies.
+
+| Sprint | Sprint goal | Stories in dependency order | Planned points | Points remaining |
+| --- | --- | --- | ---: | ---: |
+| Sprint 1 | Establish registration, authentication, and lost-item reporting. Set up GitHub, Docker, the database, and basic HTML templates. | US1 (3), US2 (3), US3 (3) | 9 | 7 |
+| Sprint 2 | Complete catalog functionality, listing management, testing, and deployment. Use spare capacity for optional stories if agreed. | US4 (2), US5 (3), US6 (2) | 7 | 0 |
+
+Planned remaining-story-point sequence: project start 16, after Sprint 1 7,
+after Sprint 2 0. Replace or supplement this plan with actual progress as the
+sprints occur. The existing burndown workbook is [burndown.xlsx](burndown.xlsx).
+
+## Diagrams
+
+### Listing creation sequence
+
+The sequence diagram documents the intended flow for US3. It represents the
+planned three-layer design, not implemented behavior.
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as Presentation (route/form)
+    participant Service as Business logic
+    participant Repository as Data access
+    participant DB as PostgreSQL
+    User->>UI: Submit listing details
+    UI->>Service: Validate and create listing
+    Service->>Repository: Save listing for owner
+    Repository->>DB: Insert listing
+    DB-->>Repository: Created listing
+    Repository-->>Service: Listing
+    Service-->>UI: Creation result
+    UI-->>User: Show catalog with new listing
+```
+
+PlantUML source: [uml/sequence-US3.wsd](uml/sequence-US3.wsd).
+
+### Domain class diagram
+
+```mermaid
+classDiagram
+    class User {
+        +int id
+        +string name
+        +string email
+        +string password_hash
+        +datetime created_at
+    }
+    class Listing {
+        +int id
+        +int user_id
+        +string title
+        +text description
+        +string category
+        +string location
+        +date date_lost
+        +string status
+        +datetime created_at
+        +datetime updated_at
+    }
+    User "1" --> "0..*" Listing : owns
+```
+
+PlantUML source: [uml/class.wsd](uml/class.wsd).
+
+## Planned application structure
+
+```text
+src/
+  app.py                 Application initialization
+  models.py              User and Listing domain/database models
+  routes.py              Presentation layer / HTTP routes
+  services.py            Business rules and ownership checks
+  repositories.py        Database access
+  templates/             base, index, register, login, create_listing,
+                         edit_listing, my_listings
+  static/style.css
+tests/
+  test_whitebox.py
+  test_blackbox.py
+uml/
+scrum/
+htmlcov/
+```
+
+The application is planned as a Flask presentation layer, a business-logic
+service layer, and a repository/data-access layer backed by PostgreSQL. These
+are planned responsibilities; the user-story features have not been
+implemented yet.
+
+## Planned routes
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/` | Display the catalog |
+| GET, POST | `/register` | Register an account |
+| GET, POST | `/login` | Authenticate a user |
+| POST | `/logout` | Log out |
+| GET, POST | `/listings/create` | Create a listing |
+| GET | `/my-listings` | Display the user's listings |
+| GET, POST | `/listings/<id>/edit` | Edit an owned listing |
+| POST | `/listings/<id>/delete` | Delete an owned listing |
+| POST | `/listings/<id>/found` | Mark an owned listing as found |
+
+## Planned data model
+
+| Model | Attribute | Type | Purpose |
+| --- | --- | --- | --- |
+| User | `id` | Integer | Unique user ID |
+| User | `name` | String | User's name |
+| User | `email` | String | Unique login email |
+| User | `password_hash` | String | Securely stored password hash |
+| User | `created_at` | DateTime | Account creation date |
+| Listing | `id` | Integer | Unique listing ID |
+| Listing | `user_id` | Integer | Listing owner's user ID |
+| Listing | `title` | String | Name of lost item |
+| Listing | `description` | Text | Description of the item |
+| Listing | `category` | String | Type of item |
+| Listing | `location` | String | Last known campus location |
+| Listing | `date_lost` | Date | Date item was lost |
+| Listing | `status` | String | Lost or Found |
+| Listing | `created_at` | DateTime | Listing creation date |
+| Listing | `updated_at` | DateTime | Last modification date |
+
+One user may own zero or more listings. Each listing belongs to exactly one
+user.
+
+## Testing plan
+
+The required white-box and black-box tests are planned for listing behavior,
+not registration or authentication. Their outcomes should be filled in after
+the behavior is implemented and tested.
+
+### White-box: `test_mark_listing_found`
+
+Purpose: verify the internal business logic that changes an item's status.
+
+| Case | Expected result | Actual result |
+| --- | --- | --- |
+| Owner marks a lost item as found | Status changes to Found | Not run |
+| Another user attempts to mark it found | Operation is rejected | Not run |
+| Listing does not exist | Appropriate error is returned | Not run |
+
+### Black-box: `test_create_lost_listing`
+
+Purpose: verify listing creation through the application interface without
+relying on internal implementation details.
+
+| Case | Expected result | Actual result |
+| --- | --- | --- |
+| Submit valid item information | Listing appears in the catalog | Not run |
+| Submit an empty item name | Validation error appears | Not run |
+| Submit an empty description | Validation error appears | Not run |
+
+When implemented, generate coverage with:
+
+```powershell
+python -m coverage run --source=src -m pytest
+python -m coverage report
+python -m coverage html
+```
+
+The HTML report will be written to `htmlcov/`. Current scaffold tests do not
+measure coverage of the planned user stories.
+
+## Technology plan
+
+Python, Flask, Flask-SQLAlchemy, Werkzeug password hashing, PostgreSQL,
+psycopg, HTML, CSS, Jinja2, Docker, Docker Compose, pytest, Coverage.py,
+Flake8, and GitHub.
+
+## Run the scaffold
+
+The current app is a scaffold and does not implement the user stories.
+Install dependencies and run the existing scaffold test:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m pytest
+```
+
+Start the planned Docker Compose services with `docker compose up --build`.
+The PostgreSQL service and app environment are provided as development
+infrastructure; database-backed application behavior remains to be built.
+
+## Scrum and repository workflow
+
+Sprint planning and ceremony notes are kept under [scrum/](scrum/). Document
+actual dates, participants, decisions, outcomes, and blockers during each
+ceremony; do not treat proposed plans as completed work. The project intends
+to use `main` for stable releases and `dev` for ongoing development. Protect
+`main` and require peer review in the repository settings.
