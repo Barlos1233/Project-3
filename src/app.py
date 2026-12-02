@@ -1,4 +1,4 @@
-# Sets up the Flask app. Authors: Project Team, Mason, Baset
+# Sets up the Flask app. Authors: Project Team, Mason, Baset, Copilot
 
 import os
 
@@ -6,6 +6,7 @@ from flask import Flask, g, redirect, render_template, url_for
 from sqlalchemy import text
 
 from src.extensions import csrf, db
+from src.repositories import get_all_listings_newest_first
 from src.routes import bp
 
 
@@ -35,10 +36,12 @@ def create_app(test_config=None) -> Flask:
 
     @app.get("/")
     def index():
-        """Show a temporary home page until US4 implements the catalog."""
+        """Show the campus catalog and protect the page with US2 login."""
         if g.user is None:
             return redirect(url_for("main.login"))
-        return render_template("index.html")
+        # Load stored reports for display in the campus catalog.
+        listings = get_all_listings_newest_first()
+        return render_template("index.html", listings=listings)
 
     @app.get("/health")
     def health():

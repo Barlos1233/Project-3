@@ -1,9 +1,9 @@
-# Creates accounts and verifies logins. Author: Mason, Baset
+# Creates accounts and lost-item listings. Author: Mason, Baset, Copilot
 
 from sqlalchemy.exc import IntegrityError
 
-from src.models import User
-from src.repositories import get_user_by_email, save_user
+from src.models import Listing, User
+from src.repositories import get_user_by_email, save_listing, save_user
 
 
 class DuplicateEmailError(ValueError):
@@ -44,3 +44,19 @@ def authenticate_user(email, password):
         raise InvalidCredentialsError("Invalid email or password.")
 
     return user
+
+
+def create_listing(owner, title, description, category, location, date_lost):
+    """Apply US3 business rules and save a listing for the signed-in owner."""
+    # Trim user-entered text, attach the authenticated owner, and explicitly
+    # initialize the status before handing the record to the data layer.
+    listing = Listing(
+        owner=owner,
+        title=title.strip(),
+        description=description.strip(),
+        category=category.strip(),
+        location=location.strip(),
+        date_lost=date_lost,
+        status="Lost",
+    )
+    return save_listing(listing)

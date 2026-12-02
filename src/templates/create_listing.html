@@ -1,1 +1,37 @@
-<!-- Planned listing form. UI and user-story behavior are not implemented. -->
+<!-- Lost-item creation form for US3. Author: Copilot -->
+{% extends "base.html" %}
+{% block title %}Create listing - Campus Lost &amp; Found{% endblock %}
+{% block content %}
+<h1>Create a lost item listing</h1>
+<form method="post">
+  {# Includes the CSRF token required to safely submit this form. #}
+  {{ form.hidden_tag() }}
+  <p>
+    {{ form.title.label }}<br>
+    {{ form.title(size=40) }}
+    {# Show validation feedback beside the field that needs fixing. #}
+    {% for error in form.title.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <p>
+    {{ form.description.label }}<br>
+    {{ form.description(rows=5, cols=40) }}
+    {% for error in form.description.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <p>
+    {{ form.category.label }}<br>
+    {{ form.category(size=40) }}
+    {% for error in form.category.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <p>
+    {{ form.location.label }}<br>
+    {{ form.location(size=40) }}
+    {% for error in form.location.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <p>
+    {{ form.date_lost.label }}<br>
+    {{ form.date_lost() }}
+    {% for error in form.date_lost.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  {{ form.submit() }}
+</form>
+{% endblock %}
