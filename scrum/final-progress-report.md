@@ -1,7 +1,5 @@
 # Final Progress Report — Campus Lost & Found
 
-> Complete this report using actual sprint results. The entries below are
-> prompts, not claims that work has been completed.
 
 ## Sprint summaries
 
