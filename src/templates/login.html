@@ -1,7 +1,20 @@
-<!-- Temporary login page for US1. Author: Mason -->
+<!-- Login form. Author: Baset -->
 {% extends "base.html" %}
 {% block title %}Log in | Campus Lost &amp; Found{% endblock %}
 {% block content %}
 <h1>Log in</h1>
-<p>Sign-in is not available yet.</p>
+<form method="post">
+  {{ form.hidden_tag() }}
+  {% for field in [form.email, form.password] %}
+    <p>
+      {{ field.label }}<br>
+      {{ field() }}
+      {% for error in field.errors %}
+        <br><small role="alert">{{ error }}</small>
+      {% endfor %}
+    </p>
+  {% endfor %}
+  {{ form.submit() }}
+</form>
+<p>Need an account? <a href="{{ url_for('main.register') }}">Register</a></p>
 {% endblock %}
