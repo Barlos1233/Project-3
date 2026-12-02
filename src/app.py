@@ -1,8 +1,8 @@
-# Sets up the Flask app. Authors: Project Team, Mason
+# Sets up the Flask app. Authors: Project Team, Mason, Baset
 
 import os
 
-from flask import Flask, redirect, url_for
+from flask import Flask, g, redirect, render_template, url_for
 from sqlalchemy import text
 
 from src.extensions import csrf, db
@@ -35,8 +35,10 @@ def create_app(test_config=None) -> Flask:
 
     @app.get("/")
     def index():
-        """Provide an entry point until US4 implements the catalog."""
-        return redirect(url_for("main.register"))
+        """Show a temporary home page until US4 implements the catalog."""
+        if g.user is None:
+            return redirect(url_for("main.login"))
+        return render_template("index.html")
 
     @app.get("/health")
     def health():

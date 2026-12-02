@@ -1,4 +1,4 @@
-<!-- Shared layout for the account pages. Author: Mason -->
+<!-- Shared layout for the account pages. Author: Mason, Baset -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -10,8 +10,17 @@
   <header>
     <p>Campus Lost &amp; Found</p>
     <nav>
-      <a href="{{ url_for('main.register') }}">Register</a>
-      <a href="{{ url_for('main.login') }}">Log in</a>
+      {% if g.user %}
+        <span>{{ g.user.name }}</span>
+        <form method="post" action="{{ url_for('main.logout') }}"
+              style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('main.register') }}">Register</a>
+        <a href="{{ url_for('main.login') }}">Log in</a>
+      {% endif %}
     </nav>
   </header>
   <main>

@@ -1,4 +1,4 @@
-# Checks the registration form. Author: Mason
+# Checks the registration and login forms. Author: Mason, Baset
 
 from flask_wtf import FlaskForm
 from wtforms import PasswordField, StringField, SubmitField
@@ -28,3 +28,15 @@ class RegistrationForm(FlaskForm):
         validators=[DataRequired(), Length(min=8, max=128)],
     )
     submit = SubmitField("Register")
+
+
+class LoginForm(FlaskForm):
+    """Collect login credentials without revealing which one was wrong."""
+
+    email = StringField(
+        "Email",
+        filters=[clean_text],
+        validators=[DataRequired()],
+    )
+    password = PasswordField("Password", validators=[DataRequired()])
+    submit = SubmitField("Log in")

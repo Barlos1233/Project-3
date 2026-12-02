@@ -1,4 +1,4 @@
-# Creates accounts and checks for duplicate emails. Author: Mason
+# Creates accounts and verifies logins. Author: Mason, Baset
 
 from sqlalchemy.exc import IntegrityError
 
@@ -8,6 +8,10 @@ from src.repositories import get_user_by_email, save_user
 
 class DuplicateEmailError(ValueError):
     """Report an email address that already belongs to an account."""
+
+
+class InvalidCredentialsError(ValueError):
+    """Report an unknown email or an incorrect password."""
 
 
 def register_user(name, email, password):
@@ -30,3 +34,13 @@ def register_user(name, email, password):
                 "Email is already registered."
             ) from None
         raise
+
+
+def authenticate_user(email, password):
+    """Return the user for valid credentials or raise an error."""
+    user = get_user_by_email(email.strip().lower())
+
+    if user is None or not user.check_password(password):
+        raise InvalidCredentialsError("Invalid email or password.")
+
+    return user
