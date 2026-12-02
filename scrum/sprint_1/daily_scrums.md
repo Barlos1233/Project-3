@@ -17,15 +17,13 @@ Notes:
 - Setup includes the Flask scaffold, dependency list, Docker Compose/PostgreSQL configuration, and project documentation structure.
 - Blockers: none provided.
 
-# 99/99/99-99:99
+# 12/02/26
 
-Participants: 
+Participants: Carlos Viramontes
 
-Notes...
-
-# 99/99/99-99:99
-
-Participants: 
-
-Notes...
+Notes:
+- Implemented and documented US3 listing creation on `feature/user-story-3`.
+- All 8 US3 tests passed; Docker Compose verification confirmed registration,
+  login, and listing creation work.
+- Blockers: none.
 
