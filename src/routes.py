@@ -6,8 +6,7 @@ from flask import (
 )
 from sqlalchemy.exc import SQLAlchemyError
 
-from src.auth import load_current_user
-from src.auth import login_required
+from src.auth import load_current_user, login_required
 from src.forms import ListingForm, LoginForm, RegistrationForm
 from src.services import (
     DuplicateEmailError, InvalidCredentialsError, authenticate_user,
@@ -107,6 +106,6 @@ def create_listing():
             flash(f'"{listing.title}" was created.')
             return redirect(url_for("index"))
 
-    # Re-render invalid submissions with field errors; GET displays a blank form.
+    # Show field errors for invalid submissions.
     status = 400 if request.method == "POST" else 200
     return render_template("create_listing.html", form=form), status

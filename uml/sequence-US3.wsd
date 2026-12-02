@@ -6,11 +6,12 @@ control "Data access\n(repository)" as Repository
 database PostgreSQL as Database
 
 User -> Presentation: Submit listing details
-Presentation -> Service: Validate and create listing
-Service -> Repository: Save listing for owner
+Presentation -> Presentation: Validate fields and CSRF token
+Presentation -> Service: Create listing for signed-in user
+Service -> Repository: Save listing with Lost status
 Repository -> Database: Insert listing
 Database --> Repository: Created listing
 Repository --> Service: Listing
 Service --> Presentation: Creation result
-Presentation --> User: Show catalog with new listing
+Presentation --> User: Redirect to catalog with new listing
 @enduml

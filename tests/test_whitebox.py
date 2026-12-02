@@ -1,4 +1,4 @@
-"""White-box tests for the US3 listing business and data layers."""
+# Tests the listing service and database. Author: Project Team
 
 from datetime import date
 
