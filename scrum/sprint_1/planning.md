@@ -1,38 +1,56 @@
-Date/Time: 11/30/26 (confirm meeting time)
+# Sprint 1 Planning - Application foundation
 
-Participants: Team Meeting
+Status: Planning decisions recorded from the team's asynchronous discussion.
 
-Goal Statement: Establish the application foundation and deliver the first
-three required user stories: account registration, login/logout, and creating
-a lost item listing.
+Method: Teams team chat. A separate formal meeting is not confirmed.
 
-## Sprint 1 plan
+Recorded planning exchange: November 30, 2026, 6:01-6:21 PM, as displayed
+in Teams.
 
-| Order | User story / work | Points | Dependency |
+Participants visible in that exchange: Mason Burril and Carlos Viramontes.
+
+Evidence: [Team chat screenshot](../evidence/team-chat-2026-12-02-1.png).
+
+Sprint goal: Let users register, log in, and report lost items.
+
+| Order | Story | Points | Dependencies |
 | ---: | --- | ---: | --- |
 | 1 | US1: Register an account | 3 | None |
 | 2 | US2: Log in and log out | 3 | US1 |
 | 3 | US3: Create a lost item listing | 3 | US2 |
-|  | **Planned story-point total** | **9** |  |
+| | **Planned total** | **9** | |
 
-**Sprint goal:** Establish a functioning application that allows users to
-register, authenticate, and report lost items.
+Additional work: Set up the Flask application, PostgreSQL, Docker Compose,
+templates, and the main/dev branch workflow.
 
-**Additional setup tasks:** Set up GitHub workflow, Docker, the PostgreSQL
-database, and basic HTML templates.
+Team size: 5 members. The estimated sprint capacity and availability were
+not recorded; team size is not a story-point capacity estimate.
 
-**Team capacity:** 5; the team should confirm capacity before committing to
-the sprint.  
-**Capacity rationale:** 5 based on team size, availability, and course load.  
-**Dependency check:** The proposed story order satisfies the dependencies;
-US1 must finish before US2, and US2 before US3.  
-**Planned points remaining:** 16 at project start; 7 after Sprint 1.
+Dependencies: Complete US1 before US2, and US2 before US3.
 
-## Planning decisions and follow-up
+Planned remaining points: 16 at project start and 7 after Sprint 1.
 
-- The story estimates and sprint assignment are the proposed plan provided for
-  Campus Lost & Found.
-- Confirm sprint dates, team capacity, meeting attendees, and release target
-  with the team.
-- Track actual completion, changes to scope, and blockers during the sprint;
-  update the review and retrospective notes after the sprint ends.
+## Decisions from the discussion
+
+- The project scope contains six required stories totaling 16 points.
+- The existing Teams sprint board was proposed for tracking work.
+- Carlos confirmed at 6:02 PM that the stories were available. Mason claimed
+  US1 at 6:06 PM.
+- Mason requested a dev branch and main protection at 6:12 PM. Carlos
+  replied at 6:21 PM and noted that dev already existed. The messages do
+  not establish exactly when protection was enabled.
+
+Later progress messages are separate from the planning exchange: Mason
+announced his US1 pull request at 8:27 PM on November 30. Carlos reported
+on December 1 that he was working on US3 and Abdalbaset had finished US2.
+
+The implementation outcome is recorded separately in the
+[Sprint 1 review](review.md). These notes document the recorded chat; they
+do not claim that a separate formal planning meeting took place.
+
+## Board evidence
+
+The existing [board image](board.png) shows an early state, with US1 in
+progress and US2/US3 not started. Its capture date is not recorded. It is
+not the completed Sprint 1 board; the review and merged PRs record the
+later outcome.

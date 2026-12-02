@@ -3,14 +3,13 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .coverage
+.coverage.*
 .venv/
 venv/
 
-# Environment
+# Local settings
 .env
 .env.*
+!.env.example
 
-# Coverage
-htmlcov/*
-!htmlcov/.gitkeep
-
+# Keep the complete HTML coverage report for the assignment.
