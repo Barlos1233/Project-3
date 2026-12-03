@@ -1,1 +1,21 @@
-<!-- Planned catalog page. UI and user-story behavior are not implemented. -->
+<!-- Campus listing catalog for US3 and US4. Author: Baset, Copilot -->
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome, {{ g.user.name }}</h1>
+<h2>Campus catalog</h2>
+{% if listings %}
+  {# Render each saved report and its main details in the catalog. #}
+  {% for listing in listings %}
+    <article>
+      <h3>{{ listing.title }}</h3>
+      <p>{{ listing.description }}</p>
+      <p>Category: {{ listing.category }}</p>
+      <p>Location: {{ listing.location }}</p>
+      <p>Date lost: {{ listing.date_lost }}</p>
+      <p>Status: {{ listing.status }}</p>
+    </article>
+  {% endfor %}
+{% else %}
+  <p>No listings exist yet.</p>
+{% endif %}
+{% endblock %}

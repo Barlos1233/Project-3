@@ -1,110 +1,350 @@
-# Overview
+# Campus Lost & Found
 
-The goal of this assignment is to give you a final opportunity to apply key software engineering practices covered throughout the semester, including project management, teamwork, version control, design, coding best practices, object-oriented principles, and quality assurance. 
+## Mission
 
-# Instructions
+Campus Lost & Found helps students, faculty, and staff report and recover
+lost belongings on campus. Users can create lost-item listings, browse the
+catalog, and eventually update their own listings when items are found.
 
-You and your team of 3 to 5 members have the freedom to choose what to implement for this project, provided you meet the requirements outlined in this section. 
+Repository: [Project-3](https://github.com/Barlos1233/Project-3).
+The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 
-The first requirement is that the software must be a web application with a Python-based backend that supports user registration and authentication. The project must include at least six user stories. Each user story must include acceptance criteria, an estimated business value, a story point estimate, and a priority score derived from business value and dependencies.
+## Current progress
 
-Additionally, you are required to use Scrum as your development methodology, completing at least two sprints during the project. All Scrum ceremonies must be documented using the provided templates and saved in the scrum/ folder. At a minimum, teams must document sprint planning meetings, daily scrums, sprint reviews, and sprint retrospectives.
+| Story | Status |
+| --- | --- |
+| US1: Register an account | Implemented and merged in PR #2 |
+| US2: Log in and log out | Implemented and merged in PR #3 |
+| US3: Create a lost item listing | Implemented and merged in PR #5 |
+| US4: Browse lost item listings | Most behavior is implemented; team acceptance review is pending |
+| US5: Edit and delete a listing | Not implemented yet |
+| US6: Mark an item as found | Not implemented yet |
 
-Each team must create a separate public GitHub repository under the [msu-denver](https://github.com/msu-denver/) organization. Add all team members and the instructor as collaborators to ensure proper access. The project's repository must maintain two long-lived branches:
+The current catalog requires users to log in. Confirm that access rule during
+the US4 acceptance review. US5 and US6 routes and page behavior remain future
+work; their presence in a diagram does not mean they are implemented.
 
-* **main**: for the stable releases and
-* **dev**: for ongoing development. 
+## Use case diagram
 
-To preserve code quality, the **main** branch must be protected and require at least one peer review and approval before pull requests can be merged. This workflow promotes stability, accountability, and best practices in version control.
-
-```
-Share the URL of your project's GitHub repository here.
-```
-
-The repository should have, at a minimum, the following structure:
-
-```
-README.md
-Dockerfile
-docker-compose.yml (if using a multi-layer architecture)
-requirements.txt
-src/
-tests/
-uml/
-scrum/
-htmlcov/
-```
-
-Feel free to add other folders and files as needed. 
-
-Use the provided [README_TEMPLATE.md](README_TEMPLATE.md) as the basis for the repository’s **README.md** file.
-
-The repository README must include a mission statement, a use case diagram, a sequence diagram, and a class diagram representing the project's model classes.
-
-All source code must include a consistent header comment with a brief description and the author(s). It should comply with the PEP 8 style standard and will be reviewed for best practices, including proper commenting, meaningful naming, clean formatting, effective function decomposition, adherence to object-oriented principles, robust error handling, and other quality guidelines.
-
-Provide at least one clearly identified white-box test and one clearly identified black-box test. Describe the purpose of each test, the functionality being tested, and the outcome. Neither test may target user registration or authentication features. Additionally, generate a **test coverage** report under **htmlcov** using Python’s coverage tool to show how much of the code is exercised by your tests.
-
-The final product must be deployed using Docker containerization technology and include all project dependencies frozen in a **requirements.txt** file. Teams seeking the bonus points should implement persistent storage using a database other than SQLite and follow a minimum three-layer architecture (presentation, business logic, and data access). Such projects must be deployed with Docker Compose using at least two containers.
-
-A final progress report must be submitted. The report should include sprint summaries, completed and incomplete user stories, lessons learned, and a burndown chart. An image generated from the burndown chart must be displayed in the repository README.
-
-# Self and Team Evaluation 
-
-Students must complete a self-evaluation and evaluate their team members using [this](TBD) form. This is a mandatory requirement, and the team’s grade will be placed on hold until all members have submitted their evaluations.
-
-# Rubric
-
-✅ Documentation (35 points)
-
-```
-+5 Project README: Mission statement
-+5 Project README: Use case diagram
-+5 Project README: Sequence diagram
-+10 Project README: User stories
-+5 Project README: Class diagram for model classes
-+5 Project README: Test coverage report using Python’s coverage
+```mermaid
+flowchart LR
+    CampusUser([Campus user])
+    subgraph CampusLostFound[Campus Lost & Found]
+        Register((Register account))
+        Auth((Log in / log out))
+        Browse((Browse listings))
+        Create((Create listing))
+        Manage((Edit / delete own listing))
+        Found((Mark own item found))
+    end
+    CampusUser --- Register
+    CampusUser --- Auth
+    CampusUser --- Browse
+    CampusUser --- Create
+    CampusUser --- Manage
+    CampusUser --- Found
 ```
 
-✅ Repository & Process (30 points)
+PlantUML source: [uml/use-case.wsd](uml/use-case.wsd).
 
-```
-+5 GitHub repository organization, branches, and main branch protection
-+10 Scrum notes
-+15 Team/self evaluation
+## User stories
+
+### US1: Register an account
+
+As a campus member, I want to register an account so that I can create and
+manage lost item listings.
+
+Acceptance criteria:
+
+1. A user can register using a name, email, and password.
+2. The email must be unique.
+3. All required fields must be completed.
+4. Passwords must be stored securely using hashing.
+5. Successful registration redirects the user to the login page.
+6. Invalid registration displays an appropriate error message.
+
+### US2: Log in and log out
+
+As a registered user, I want to log in and log out so that I can securely
+manage my listings.
+
+Acceptance criteria:
+
+1. Users can log in using a valid email and password.
+2. Incorrect credentials display an error.
+3. Successful login redirects the user to the homepage.
+4. Users can log out of their accounts.
+5. Unauthenticated users cannot create or modify listings.
+
+### US3: Create a lost item listing
+
+As a registered user, I want to create a lost item listing so that other
+campus members can help locate my belongings.
+
+Acceptance criteria:
+
+1. Logged-in users can access a listing creation form.
+2. Users can enter an item name, description, category, location, and date lost.
+3. Required fields cannot be empty.
+4. The listing is stored in the database.
+5. New listings automatically receive a status of "Lost."
+6. The listing appears in the campus catalog.
+
+### US4: Browse lost item listings
+
+As a campus member, I want to browse lost item listings so that I can identify
+missing belongings.
+
+Acceptance criteria:
+
+1. Users can view all published listings.
+2. Each listing displays the item name, description, location, category, and date lost.
+3. Each listing displays whether the item is lost or found.
+4. Listings are displayed from newest to oldest.
+5. An appropriate message is displayed when no listings exist.
+
+### US5: Edit and delete a listing
+
+As a registered user, I want to edit or delete my lost item listings so that I
+can correct information or remove unnecessary listings.
+
+Acceptance criteria:
+
+1. Users can view their own listings.
+2. Users can edit information in their own listings.
+3. Changes are saved in the database.
+4. Users can delete their own listings.
+5. Users cannot edit or delete listings belonging to another user.
+
+### US6: Mark an item as found
+
+As a registered user, I want to mark my lost item as found so that other
+campus members know it is no longer missing.
+
+Acceptance criteria:
+
+1. Users can mark their own lost items as found.
+2. The item status changes from "Lost" to "Found."
+3. The updated status is saved in the database.
+4. The catalog displays the updated status.
+5. Users cannot change the status of another user's listings.
+
+## Product backlog
+
+All six stories are required. Business value uses a 1–10 scale.
+
+To make the priority scores reproducible, use:
+**Priority = business value - dependency penalty.**
+
+- Penalty 0: the story has no prerequisites.
+- Penalty 1: it has prerequisites, and all of them have no prerequisites.
+- Penalty 2: at least one prerequisite also depends on an earlier story.
+
+The penalty is capped at 2. This rule preserves the scores in the original
+team-chat proposal. Prerequisites must be completed before dependent work,
+even if two stories have the same priority score.
+
+| ID | User story | Business value | Story points | Dependencies | Priority |
+| --- | --- | ---: | ---: | --- | ---: |
+| US1 | Register account | 10 | 3 | None | 10 |
+| US2 | Login/logout | 10 | 3 | US1 | 9 |
+| US3 | Create listing | 10 | 3 | US2 | 8 |
+| US4 | Browse listings | 9 | 2 | US3 | 7 |
+| US5 | Edit/delete listing | 8 | 3 | US2, US3 | 6 |
+| US6 | Mark item as found | 9 | 2 | US2, US3 | 7 |
+| **Total** | | | **16** | | |
+
+## Sprint plan and progress
+
+| Sprint | Scope | Planned points | Current evidence |
+| --- | --- | ---: | --- |
+| Sprint 1 | US1, US2, US3 | 9 | All three stories merged into dev |
+| Sprint 2 | US4, US5, US6 | 7 | Catalog acceptance review and listing management remain |
+
+The team coordinated through Teams messages. See the planning notes for
+recorded dates and participants. Do not treat chat coordination as evidence
+that an unrecorded formal meeting occurred. Capacity and remaining planning
+details should be agreed and recorded by the team.
+
+Actual remaining points are **16 at the start** and **7 after Sprint 1**.
+Zero remaining after Sprint 2 is a target until that work is accepted.
+
+![Project burndown chart](pics/burndown.png)
+
+Source workbook: [burndown.xlsx](burndown.xlsx).
+Progress report: [scrum/final-progress-report.md](scrum/final-progress-report.md).
+
+## Diagrams
+
+### Listing creation sequence
+
+The implemented US3 flow validates the form, creates a listing for the
+signed-in user, saves it, and redirects to the catalog.
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant UI as Presentation (route/form)
+    participant Service as Business logic
+    participant Repository as Data access
+    participant DB as PostgreSQL
+    User->>UI: Submit listing details
+    UI->>UI: Validate fields and CSRF token
+    UI->>Service: Create listing for signed-in user
+    Service->>Repository: Save listing with Lost status
+    Repository->>DB: Insert listing
+    DB-->>Repository: Created listing
+    Repository-->>Service: Listing
+    Service-->>UI: Creation result
+    UI-->>User: Redirect to catalog with new listing
 ```
 
-✅ Implementation & Quality (25 points)
+PlantUML source: [uml/sequence-US3.wsd](uml/sequence-US3.wsd).
 
-```
-+10 Implementation of required user stories
-+5 Code inspection: PEP8 compliance
-+5 Code inspection: Comments, naming, functions, formatting, OOP best practices, error handling
-+5 Project deployment
+### Domain class diagram
+
+```mermaid
+classDiagram
+    class User {
+        +int id
+        +string name
+        +string email
+        +string password_hash
+        +datetime created_at
+    }
+    class Listing {
+        +int id
+        +int user_id
+        +string title
+        +text description
+        +string category
+        +string location
+        +date date_lost
+        +string status
+        +datetime created_at
+        +datetime updated_at
+    }
+    User "1" --> "0..*" Listing : owns
 ```
 
-✅ Testing (10 points)
+PlantUML source: [uml/class.wsd](uml/class.wsd).
 
-```
-+10 Testing requirements
+## Application structure
+
+- `app.py` creates the Flask app and serves the catalog and health check.
+- `auth.py` loads the current user and protects authenticated routes.
+- `forms.py`, `routes.py`, and templates handle user input and pages.
+- `services.py` handles account and listing business rules.
+- `repositories.py` reads and writes database records.
+- `models.py` defines User and Listing; `extensions.py` shares database and
+  CSRF extensions.
+
+The app uses presentation, business logic, and data access layers.
+Docker Compose runs Flask and PostgreSQL in separate containers. Automated
+tests use isolated in-memory SQLite databases, not the development database.
+
+### Implemented routes
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| GET | `/` | Show the catalog to signed-in users |
+| GET, POST | `/register` | Register an account |
+| GET, POST | `/login` | Authenticate a user |
+| POST | `/logout` | Log out |
+| GET, POST | `/listings/create` | Create a listing while signed in |
+| GET | `/health` | Check the database connection |
+
+The personal-listing, edit, delete, and mark-found routes are planned for
+US5 and US6. They are not available yet.
+
+## Run locally with Docker
+
+1. Open Docker Desktop and wait for its engine to start.
+2. In a terminal opened at the project root, run:
+
+   ```powershell
+   docker compose up --build -d
+   docker compose ps
+   ```
+
+3. Open [http://localhost:5000](http://localhost:5000).
+4. Register an account, log in, and use **Create listing**.
+
+View startup errors with `docker compose logs web`.
+Stop the services with `docker compose down`. PostgreSQL data remains in the
+named volume. Do not remove the volume unless you intend to erase local data.
+
+The included credentials, signing-key fallback, and debug setting are for
+local development. Before public deployment, set a private `SECRET_KEY` and
+disable `FLASK_DEBUG` in the web container.
+
+## Testing
+
+Create a local environment and install the pinned requirements:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m flake8 --jobs=1 src tests
 ```
 
-Total: 100 points
+Automated validation of this cleanup on December 2, 2026: **37 tests passed**,
+Flake8 passed, and application-only statement coverage was approximately
+**92%**. These checks used an isolated SQLite database. They do not establish
+that a live Docker/PostgreSQL deployment has passed its manual checks.
 
-✅ Bonus (5 points)
+### White-box test
 
-```
-+5 Deployment using Docker Compose and multi-layer architecture
-+1 Each optional user story implemented (max 5 points)
+File: [tests/test_whitebox.py](tests/test_whitebox.py).
+
+`test_create_listing_service_sets_owner_and_lost_status` calls the listing
+service directly. It checks the saved record, authenticated owner, trimmed
+text fields, and initial Lost status. Result: passed in automated validation.
+The functionality under test is US3 listing creation, not authentication.
+
+### Black-box tests
+
+File: [tests/test_blackbox.py](tests/test_blackbox.py).
+
+These tests submit HTTP requests and inspect redirects and rendered pages.
+They do not inspect the ORM or database internals. Creating an account and
+logging in are setup steps; the functionality under test is US3.
+
+| Case | Expected result | Automated outcome |
+| --- | --- | --- |
+| Signed-in user submits valid details | Redirect to catalog; item details and Lost status appear | Passed |
+| Each required listing field is blank | Field error appears; catalog remains empty | Passed for all five fields |
+| Anonymous visitor requests the form | Redirect to login | Passed |
+
+The registration and login suites provide additional regression checks.
+Before marking US4 complete, verify all its acceptance criteria, including
+multiple-item order, empty results, every displayed field, and Found status.
+
+### Generate coverage
+
+```powershell
+.\.venv\Scripts\python.exe -m coverage run --source=src -m pytest -q
+.\.venv\Scripts\python.exe -m coverage report -m
+.\.venv\Scripts\python.exe -m coverage html
 ```
 
-❌ Penalties
+Open [htmlcov/index.html](htmlcov/index.html) locally in a browser. Keep the
+complete generated report, including its styles, scripts, icons, and source
+pages. Keep `.coverage` and Python cache files out of version control.
 
-```
--10 User creation not available/working
--10 User authentication not available/working
--5 For each user story not completed (up to 25 points deduction)
--5 Little or no evidence of continuous development on the main branch
--5 Little or no evidence of continuous development on the dev branch
--5 No burndown chart was created
-```
+## Team workflow
+
+Use a separate branch for each task and open a pull request into `dev`.
+Have another teammate review the change before merging. Run the tests and
+Flake8 before opening the PR and again after integrating conflicting changes.
+Merge reviewed, tested release checkpoints from `dev` into protected `main`.
+
+Scrum notes are in [scrum/](scrum/). Record actual discussions, decisions,
+review outcomes, and dates. Leave future ceremonies pending until they occur.
+The course assignment requires at least two sprints, ceremony records,
+a final progress report, and individual self/team evaluations.
+
+The assignment specifies a public repository under the `msu-denver`
+organization. Confirm the team's repository location with the instructor;
+the current repository is under `Barlos1233`.
