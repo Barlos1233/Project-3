@@ -2,12 +2,13 @@
 
 import os
 
-from flask import Flask, g, redirect, render_template, url_for
+from flask import Flask, g, redirect, render_template, request, url_for
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from src.extensions import csrf, db
-from src.repositories import get_all_listings_newest_first
 from src.routes import bp
+from src.services import get_catalog
 
 
 def create_app(test_config=None) -> Flask:
@@ -36,12 +37,37 @@ def create_app(test_config=None) -> Flask:
 
     @app.get("/")
     def index():
-        """Show the campus catalog and protect the page with US2 login."""
+        """Show the catalog with optional search and filters."""
         if g.user is None:
             return redirect(url_for("main.login"))
-        # Load stored reports for display in the campus catalog.
-        listings = get_all_listings_newest_first()
-        return render_template("index.html", listings=listings)
+
+        filters = {
+            name: request.args.get(name, "").strip()
+            for name in ("q", "category", "status")
+        }
+        catalog = {"listings": [], "categories": []}
+        filter_error = None
+        status_code = 200
+
+        try:
+            catalog = get_catalog(**filters)
+        except ValueError as error:
+            filter_error = str(error)
+            status_code = 400
+        except SQLAlchemyError:
+            db.session.rollback()
+            app.logger.exception("Could not load the catalog")
+            return (
+                "Catalog is temporarily unavailable. Please try again.",
+                503,
+            )
+
+        return render_template(
+            "index.html",
+            **catalog,
+            **filters,
+            filter_error=filter_error,
+        ), status_code
 
     @app.get("/health")
     def health():

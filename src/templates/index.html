@@ -1,10 +1,52 @@
-<!-- Campus listing catalog for US3 and US4. Author: Baset, Copilot -->
+<!-- Shows and filters campus listings. Author: Baset, Copilot, Mason -->
 {% extends "base.html" %}
 {% block content %}
 <h1>Welcome, {{ g.user.name }}</h1>
 <h2>Campus catalog</h2>
-{% if listings %}
-  {# Render each saved report and its main details in the catalog. #}
+
+<form method="get" action="{{ url_for('index') }}">
+  <p>
+    <label for="q">Search titles and descriptions</label>
+    <input type="search" id="q" name="q" value="{{ q }}"
+           maxlength="200">
+  </p>
+  <p>
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      <option value="">All categories</option>
+      {% if category and category not in categories %}
+        <option value="{{ category }}" selected>{{ category }}</option>
+      {% endif %}
+      {% for choice in categories %}
+        <option value="{{ choice }}"
+                {% if category == choice %}selected{% endif %}>
+          {{ choice }}
+        </option>
+      {% endfor %}
+    </select>
+  </p>
+  <p>
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="">All statuses</option>
+      {% if status and status not in ["Lost", "Found"] %}
+        <option value="{{ status }}" selected>{{ status }}</option>
+      {% endif %}
+      {% for choice in ["Lost", "Found"] %}
+        <option value="{{ choice }}"
+                {% if status == choice %}selected{% endif %}>
+          {{ choice }}
+        </option>
+      {% endfor %}
+    </select>
+  </p>
+  <button type="submit">Search</button>
+  <a id="clear-filters" href="{{ url_for('index') }}">Clear filters</a>
+</form>
+
+{% if filter_error %}
+  <p role="alert">{{ filter_error }}</p>
+{% elif listings %}
   {% for listing in listings %}
     <article>
       <h3>{{ listing.title }}</h3>
@@ -15,6 +57,8 @@
       <p>Status: {{ listing.status }}</p>
     </article>
   {% endfor %}
+{% elif q or category or status %}
+  <p>No listings match your search and filters.</p>
 {% else %}
   <p>No listings exist yet.</p>
 {% endif %}

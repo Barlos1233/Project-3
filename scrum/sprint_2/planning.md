@@ -19,7 +19,7 @@ application, documentation, tests, and Docker setup.
 | 1 | US4: Browse lost item listings | 2 | US3 |
 | 2 | US5: Edit and delete a listing | 3 | US2, US3 |
 | 3 | US6: Mark an item as found | 2 | US2, US3 |
-| | **Proposed total** | **7** | |
+| | **Original Proposed total** | **7** | |
 
 US1, US2, and US3 are implemented in dev. US4 already has catalog code from
 US3; check it against every acceptance criterion before marking it complete.
@@ -53,3 +53,13 @@ formal meeting, a final capacity estimate, or a complete sprint commitment.
 
 Actual completion belongs in the sprint review. Leave future results pending
 until the work and the review have happened.
+
+## December 3 update: US7
+
+Mason selected US7, search and filter listings, as optional work worth
+2 story points. Implementation uses the catalog already available in dev.
+US4 acceptance review and US7 review remain pending.
+
+This adds 2 points of scope beyond the original 7-point Sprint 2 proposal.
+The required project scope remains 16 points. Keep the original Sprint 1
+burndown values and record the additional scope separately.
