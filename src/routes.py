@@ -6,12 +6,14 @@ from flask import (
 )
 from sqlalchemy.exc import SQLAlchemyError
 
-from src.auth import load_current_user
-from src.auth import login_required
-from src.forms import ListingForm, LoginForm, RegistrationForm
+from src.auth import load_current_user, login_required
+from src.forms import (
+    DisplayNameForm, ListingForm, LoginForm, RegistrationForm,
+)
 from src.services import (
     DuplicateEmailError, InvalidCredentialsError, authenticate_user,
     create_listing as create_listing_service, register_user,
+    update_display_name,
 )
 
 bp = Blueprint("main", __name__)
@@ -107,6 +109,33 @@ def create_listing():
             flash(f'"{listing.title}" was created.')
             return redirect(url_for("index"))
 
-    # Re-render invalid submissions with field errors; GET displays a blank form.
+    # Show field errors for invalid submissions.
     status = 400 if request.method == "POST" else 200
     return render_template("create_listing.html", form=form), status
+
+
+@bp.route("/profile", methods=["GET", "POST"])
+@login_required
+def profile():
+    """Let the signed-in user change their own display name."""
+    form = DisplayNameForm()
+    if request.method == "GET":
+        form.name.data = g.user.name
+
+    if form.validate_on_submit():
+        try:
+            update_display_name(g.user, form.name.data)
+        except ValueError as error:
+            form.name.errors.append(str(error))
+        except SQLAlchemyError:
+            current_app.logger.exception("Display name update failed")
+            return (
+                "Your name could not be saved. Please try again.",
+                503,
+            )
+        else:
+            flash("Display name updated.")
+            return redirect(url_for("main.profile"))
+
+    status = 400 if request.method == "POST" else 200
+    return render_template("profile.html", form=form), status

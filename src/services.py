@@ -1,9 +1,15 @@
-# Creates accounts and lost-item listings. Author: Mason, Baset, Copilot
+# Handles accounts and the listing catalog. Author: Mason, Baset, Copilot
 
 from sqlalchemy.exc import IntegrityError
 
 from src.models import Listing, User
-from src.repositories import get_user_by_email, save_listing, save_user
+from src.repositories import (
+    get_listing_categories,
+    get_user_by_email,
+    save_listing,
+    save_user,
+    search_listings,
+)
 
 
 class DuplicateEmailError(ValueError):
@@ -60,3 +66,28 @@ def create_listing(owner, title, description, category, location, date_lost):
         status="Lost",
     )
     return save_listing(listing)
+
+
+def get_catalog(q="", category="", status=""):
+    """Check the filters and load matching listings."""
+    if len(q) > 200:
+        raise ValueError("Search must be 200 characters or fewer.")
+    if len(category) > 100:
+        raise ValueError("Category must be 100 characters or fewer.")
+    if status not in ("", "Lost", "Found"):
+        raise ValueError("Choose Lost, Found, or All statuses.")
+
+    return {
+        "listings": search_listings(q, category, status),
+        "categories": get_listing_categories(),
+    }
+
+
+def update_display_name(user, name):
+    """Save a valid name for the signed-in user."""
+    cleaned_name = (name or "").strip()
+    if not 1 <= len(cleaned_name) <= 100:
+        raise ValueError("Name must be between 1 and 100 characters.")
+
+    user.name = cleaned_name
+    return save_user(user)
