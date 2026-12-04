@@ -47,7 +47,7 @@ flowchart LR
 
 PlantUML source: [uml/use-case.wsd](uml/use-case.wsd).
 
-## User stories
+## Required user stories
 
 ### US1: Register an account
 
@@ -129,9 +129,10 @@ Acceptance criteria:
 4. The catalog displays the updated status.
 5. Users cannot change the status of another user's listings.
 
-## Product backlog
+## Required product backlog
 
-All six stories are required. Business value uses a 1–10 scale.
+US1–US6 are required. Business value uses a 1–10 scale.
+Optional candidates are listed separately below.
 
 To make the priority scores reproducible, use:
 **Priority = business value - dependency penalty.**
@@ -152,7 +153,127 @@ even if two stories have the same priority score.
 | US4 | Browse listings | 9 | 2 | US3 | 7 |
 | US5 | Edit/delete listing | 8 | 3 | US2, US3 | 6 |
 | US6 | Mark item as found | 9 | 2 | US2, US3 | 7 |
-| **Total** | | | **16** | | |
+| **Required total** | | | **16** | | |
+
+## Optional stretch backlog
+
+US7–US11 are proposed optional stories. They are available for the team to
+choose from if time allows, but they are not currently selected sprint
+commitments. US1–US6 remain the required project scope.
+
+Before selecting an optional story, agree on an owner, confirm the estimate,
+and add the work to the sprint plan. Required work takes priority.
+
+The business values and estimates below are proposed planning values.
+Priority uses the same dependency-penalty rule as the required backlog.
+
+| ID | Optional story | Business value | Story points | Dependencies | Priority | Owner | Status |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| US7 | Search and filter listings | 8 | 2 | US4 | 6 | Unassigned | Not selected |
+| US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | Unassigned | Not selected |
+| US9 | Update my display name | 5 | 2 | US2 | 3 | Unassigned | Not selected |
+| US10 | Browse listings across pages | 5 | 2 | US4 | 3 | Unassigned | Not selected |
+| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | Unassigned | Not selected |
+
+These candidates total 11 estimated story points. They are separate from
+the 16 required points and are not included in the current sprint
+commitment or burndown.
+
+When an optional story is selected, record the added scope on that date.
+Keep the original project baseline and previously recorded sprint results.
+
+Status meanings:
+
+- Not selected: available idea with no current commitment.
+- Selected: assigned to an owner and included in the sprint plan.
+- In progress: implementation or testing is underway.
+- Complete: acceptance criteria pass, tests pass, and the reviewed pull
+  request has been merged into dev.
+
+### US7: Search and filter listings (Optional)
+
+As a campus member, I want to search and filter the catalog so that I can
+find listings related to my missing belongings.
+
+Acceptance criteria:
+
+1. Signed-in users can search listing titles and descriptions using
+   case-insensitive text matching.
+2. Users can filter listings by category and by Lost or Found status.
+3. Search and filters can be combined, and results match all selected
+   conditions.
+4. Matching listings remain ordered from newest to oldest.
+5. A clear message appears when no listings match.
+6. Clearing the search and filters restores the full catalog.
+
+### US8: View an individual listing (Optional)
+
+As a campus member, I want each listing to have its own page so that I can
+open, revisit, or share a specific item report.
+
+Acceptance criteria:
+
+1. Clicking a listing in the catalog opens the correct listing's detail
+   page.
+2. The page displays the title, description, category, location, date lost,
+   and current status.
+3. Each listing has a stable URL that opens the same listing when revisited
+   or shared.
+4. Detail pages follow the application's existing login requirement.
+5. A missing or deleted listing displays a helpful 404 page.
+6. Users can return to the catalog from the detail page.
+
+### US9: Update my display name (Optional)
+
+As a registered user, I want to update my display name so that my account
+shows the name I currently use.
+
+Acceptance criteria:
+
+1. Signed-in users can access a form for changing their own display name.
+2. Leading and trailing whitespace is removed, and the name must contain
+   between 1 and 100 characters after trimming.
+3. Invalid names display an error without changing the saved name.
+4. A valid change is saved and remains after logging out and back in.
+5. The updated name appears in the navigation and other places that display
+   the account name.
+6. Users cannot change another user's name through this feature.
+7. Changing the display name does not change the account's email or password.
+
+### US10: Browse listings across pages (Optional)
+
+As a campus member, I want the catalog divided into pages so that I can
+browse a large number of reports without one long page.
+
+Acceptance criteria:
+
+1. Each catalog page displays at most 10 listings.
+2. Next and Previous controls allow users to move between available pages.
+3. Listings remain in a consistent newest-first order.
+4. For an unchanged set of listings, each matching listing appears exactly
+   once across the pages.
+5. An empty catalog displays a clear message.
+6. Invalid or nonexistent page numbers display a helpful message instead
+   of causing a server error.
+7. If US7 is implemented, changing pages preserves the current search and
+   filter selections.
+
+### US11: Save and manage bookmarked listings (Optional)
+
+As a registered user, I want to bookmark listings so that I can return to
+reports that might match my missing belongings.
+
+Acceptance criteria:
+
+1. Signed-in users can save a listing to their own bookmarked list.
+2. Saving the same listing more than once does not create duplicate
+   bookmarks.
+3. Users can view their bookmarked listings after logging out and back in.
+4. Users can remove a bookmark without deleting the original listing.
+5. Users can only view and manage their own bookmarked list.
+6. Saved entries display the listing's current information and status.
+7. Deleting a listing does not leave broken entries or prevent the owner
+   from deleting it.
 
 ## Sprint plan and progress
 
