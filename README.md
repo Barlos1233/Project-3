@@ -19,6 +19,7 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US4: Browse lost item listings | Most behavior is implemented; team acceptance review is pending |
 | US5: Edit and delete a listing | Not implemented yet |
 | US6: Mark an item as found | Not implemented yet |
+| US7: Search and filter listings (Optional) | Implemented on the feature branch; review pending |
 
 The current catalog requires users to log in. Confirm that access rule during
 the US4 acceptance review. US5 and US6 routes and page behavior remain future
@@ -36,6 +37,7 @@ flowchart LR
         Create((Create listing))
         Manage((Edit / delete own listing))
         Found((Mark own item found))
+        Search((Search and filter listings))
     end
     CampusUser --- Register
     CampusUser --- Auth
@@ -43,6 +45,7 @@ flowchart LR
     CampusUser --- Create
     CampusUser --- Manage
     CampusUser --- Found
+    CampusUser --- Search
 ```
 
 PlantUML source: [uml/use-case.wsd](uml/use-case.wsd).
@@ -368,7 +371,7 @@ tests use isolated in-memory SQLite databases, not the development database.
 
 | Method | Route | Purpose |
 | --- | --- | --- |
-| GET | `/` | Show the catalog to signed-in users |
+| GET | `/` | Show the signed-in catalog with optional text, category, and status filters |
 | GET, POST | `/register` | Register an account |
 | GET, POST | `/login` | Authenticate a user |
 | POST | `/logout` | Log out |
@@ -441,6 +444,21 @@ logging in are setup steps; the functionality under test is US3.
 The registration and login suites provide additional regression checks.
 Before marking US4 complete, verify all its acceptance criteria, including
 multiple-item order, empty results, every displayed field, and Found status.
+
+### Search and filter tests
+
+File: [tests/test_catalog_filters.py](tests/test_catalog_filters.py).
+
+These tests check title and description searches, category and status
+filters, combined filters, newest-first ordering, empty results, and
+clearing filters. They also check login protection, invalid input, and
+database-error handling.
+
+Automated validation on December 3, 2026: 58 tests passed, Flake8 passed,
+and application-only statement coverage was approximately 93%.
+These tests used an isolated SQLite database.
+
+US7 Docker/browser test results passed.
 
 ### Generate coverage
 
