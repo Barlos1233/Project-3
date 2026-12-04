@@ -16,7 +16,7 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US1: Register an account | Implemented and merged in PR #2 |
 | US2: Log in and log out | Implemented and merged in PR #3 |
 | US3: Create a lost item listing | Implemented and merged in PR #5 |
-| US4: Browse lost item listings | Most behavior is implemented; team acceptance review is pending |
+| US4: Browse lost item listings | Implemented by Saran Sukumar on `saran-us4`; catalog behavior verified; acceptance review is pending on login policy |
 | US5: Edit and delete a listing | Not implemented yet |
 | US6: Mark an item as found | Not implemented yet |
 | US7: Search and filter listings (Optional) | Implemented on the feature branch; review pending |
@@ -464,9 +464,11 @@ logging in are setup steps; the functionality under test is US3.
 | Each required listing field is blank | Field error appears; catalog remains empty | Passed for all five fields |
 | Anonymous visitor requests the form | Redirect to login | Passed |
 
-The registration and login suites provide additional regression checks.
-Before marking US4 complete, verify all its acceptance criteria, including
-multiple-item order, empty results, every displayed field, and Found status.
+US4 checks now cover all displayed fields, both Lost and Found status,
+newest-first ordering, and the empty-catalog message. The Docker Compose
+HTTP smoke check also verified catalog content and the signed-out redirect.
+The remaining acceptance decision is whether catalog browsing should require
+login; signed-out visitors currently redirect to `/login`.
 
 ### Search and filter tests
 

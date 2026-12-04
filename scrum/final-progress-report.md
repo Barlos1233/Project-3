@@ -54,7 +54,7 @@ after Sprint 3; this is not yet the final submission report.
 | US1: Register an account | Complete | PR #2; registration tests pass. |
 | US2: Log in and log out | Complete | PR #3; login/logout tests pass. |
 | US3: Create a lost item listing | Complete | PR #5; listing tests pass. |
-| US4: Browse lost item listings | Implemented in part; acceptance review pending | Catalog code exists from US3. |
+| US4: Browse lost item listings | Saran Sukumar implemented the branch; catalog behavior verified; team acceptance review pending | Automated checks cover fields, Lost/Found status, newest-first order, and empty state; Docker HTTP smoke test passed. Confirm the login requirement. |
 | US5: Edit and delete a listing | Not implemented in dev | Planned for Sprint 2. |
 | US6: Mark an item as found | Not implemented in dev | Planned for Sprint 2. |
 | US7: Search and filter listings | Implemented on feature branch; review pending | US7 tests and Docker checks documented in README. |
