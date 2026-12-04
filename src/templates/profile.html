@@ -1,0 +1,20 @@
+<!-- Lets users change their display name. Author: Mason -->
+{% extends "base.html" %}
+{% block title %}Edit profile | Campus Lost &amp; Found{% endblock %}
+{% block content %}
+<h1>Edit profile</h1>
+<form method="post" action="{{ url_for('main.profile') }}">
+  {{ form.hidden_tag() }}
+  <p>
+    {{ form.name.label }}<br>
+    {{ form.name(autocomplete="nickname", maxlength=100) }}
+    {% for error in form.name.errors %}
+      <br><small role="alert">{{ error }}</small>
+    {% endfor %}
+  </p>
+  <p>Use between 1 and 100 characters.</p>
+  <p>Your email and password stay the same.</p>
+  {{ form.submit() }}
+</form>
+<p><a href="{{ url_for('index') }}">Back to catalog</a></p>
+{% endblock %}

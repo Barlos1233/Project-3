@@ -20,10 +20,16 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US5: Edit and delete a listing | Not implemented yet |
 | US6: Mark an item as found | Not implemented yet |
 | US7: Search and filter listings (Optional) | Implemented on the feature branch; review pending |
+| US8: View an individual listing (Optional) | Planned for Sprint 3; not implemented |
+| US9: Update my display name (Optional) | Implemented and tested on `us9-display-name`; review/merge pending |
+| US10: Browse listings across pages (Optional) | Planned for Sprint 3; not implemented |
+| US11: Save and manage bookmarked listings (Optional) | Planned for Sprint 3; blocked until US5 is complete |
 
 The current catalog requires users to log in. Confirm that access rule during
 the US4 acceptance review. US5 and US6 routes and page behavior remain future
-work; their presence in a diagram does not mean they are implemented.
+work; their presence in a diagram does not mean they are implemented. US9
+updates the existing `User.name` field and does not change account email or
+password. US8, US10, and US11 remain unimplemented; US11 also depends on US5.
 
 ## Use case diagram
 
@@ -38,6 +44,7 @@ flowchart LR
         Manage((Edit / delete own listing))
         Found((Mark own item found))
         Search((Search and filter listings))
+        Profile((Update my display name))
     end
     CampusUser --- Register
     CampusUser --- Auth
@@ -46,7 +53,12 @@ flowchart LR
     CampusUser --- Manage
     CampusUser --- Found
     CampusUser --- Search
+    CampusUser --- Profile
 ```
+
+The diagram retains all required stories (US1–US6) and shows the optional
+features implemented on branches (US7 and US9). Planned-only US8, US10, and
+US11 are omitted.
 
 PlantUML source: [uml/use-case.wsd](uml/use-case.wsd).
 
@@ -160,9 +172,9 @@ even if two stories have the same priority score.
 
 ## Optional stretch backlog
 
-US7–US11 are proposed optional stories. They are available for the team to
-choose from if time allows, but they are not currently selected sprint
-commitments. US1–US6 remain the required project scope.
+US7–US11 are optional stories planned for Sprint 3. US7 and US9 have
+implementation on feature branches; US8, US10, and US11 remain unimplemented.
+US1–US6 remain the required project scope.
 
 Before selecting an optional story, agree on an owner, confirm the estimate,
 and add the work to the sprint plan. Required work takes priority.
@@ -172,15 +184,17 @@ Priority uses the same dependency-penalty rule as the required backlog.
 
 | ID | Optional story | Business value | Story points | Dependencies | Priority | Owner | Status |
 | --- | --- | ---: | ---: | --- | ---: | --- | --- |
-| US7 | Search and filter listings | 8 | 2 | US4 | 6 | Unassigned | Not selected |
-| US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | Unassigned | Not selected |
-| US9 | Update my display name | 5 | 2 | US2 | 3 | Unassigned | Not selected |
-| US10 | Browse listings across pages | 5 | 2 | US4 | 3 | Unassigned | Not selected |
-| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | Unassigned | Not selected |
+| US7 | Search and filter listings | 8 | 2 | US4 | 6 | Mason | Implemented on feature branch; review pending |
+| US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | TBD | Planned for Sprint 3; not implemented |
+| US9 | Update my display name | 5 | 2 | US2 | 3 | Mason | Implemented and tested on feature branch; review pending |
+| US10 | Browse listings across pages | 5 | 2 | US4 | 3 | TBD | Planned for Sprint 3; not implemented |
+| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | TBD | Planned for Sprint 3; blocked until US5 is complete |
 
-These candidates total 11 estimated story points. They are separate from
-the 16 required points and are not included in the current sprint
-commitment or burndown.
+The optional stories total 11 estimated points and are planned for Sprint 3.
+US7 and US9 have implementation work on feature branches; US8, US10, and
+US11 remain to be implemented. US11 depends on US5, which is not yet
+implemented. Keep this optional scope separate from the 16-point required
+baseline and the original Sprint 2 proposal.
 
 When an optional story is selected, record the added scope on that date.
 Keep the original project baseline and previously recorded sprint results.
@@ -189,7 +203,11 @@ Status meanings:
 
 - Not selected: available idea with no current commitment.
 - Selected: assigned to an owner and included in the sprint plan.
+- Planned for Sprint 3: included in the Sprint 3 scope; capacity and
+  dependency gates still need confirmation.
 - In progress: implementation or testing is underway.
+- Implemented on feature branch: code and tests exist, but review and merge
+  into `dev` are still pending.
 - Complete: acceptance criteria pass, tests pass, and the reviewed pull
   request has been merged into dev.
 
@@ -283,7 +301,8 @@ Acceptance criteria:
 | Sprint | Scope | Planned points | Current evidence |
 | --- | --- | ---: | --- |
 | Sprint 1 | US1, US2, US3 | 9 | All three stories merged into dev |
-| Sprint 2 | US4, US5, US6 | 7 | Catalog acceptance review and listing management remain |
+| Sprint 2 | US4, US5, US6 | 7 | Required-work acceptance review and listing management remain; optional scope is planned for Sprint 3 |
+| Sprint 3 | Optional US7–US11 | 11 estimated | US7/US9 are on feature branches; US8/US10/US11 remain; US11 waits on US5 |
 
 The team coordinated through Teams messages. See the planning notes for
 recorded dates and participants. Do not treat chat coordination as evidence
@@ -292,6 +311,9 @@ details should be agreed and recorded by the team.
 
 Actual remaining points are **16 at the start** and **7 after Sprint 1**.
 Zero remaining after Sprint 2 is a target until that work is accepted.
+US7–US11 add 11 optional points; they do not change the required-story
+baseline or historical burndown. Their proposed Sprint 3 plan is documented in
+[scrum/sprint_3/planning.md](scrum/sprint_3/planning.md).
 
 ![Project burndown chart](pics/burndown.png)
 
@@ -376,6 +398,7 @@ tests use isolated in-memory SQLite databases, not the development database.
 | GET, POST | `/login` | Authenticate a user |
 | POST | `/logout` | Log out |
 | GET, POST | `/listings/create` | Create a listing while signed in |
+| GET, POST | `/profile` | Update the signed-in user's display name |
 | GET | `/health` | Check the database connection |
 
 The personal-listing, edit, delete, and mark-found routes are planned for
@@ -459,6 +482,24 @@ and application-only statement coverage was approximately 93%.
 These tests used an isolated SQLite database.
 
 US7 Docker/browser test results passed.
+
+### Display name update tests
+
+File: [tests/test_profile.py](tests/test_profile.py).
+
+The tests cover login protection, trimming and length boundaries, invalid
+input without changing the saved name, persistence after logging out and
+back in, CSRF validation, attempts to change another user's account or
+credentials, and database failure handling.
+
+Automated validation on December 4, 2026: **76 tests passed**, Flake8 passed,
+and application-only statement coverage was **93%**.
+
+Docker/PostgreSQL verification on December 4 exercised registration, login,
+invalid and valid name changes, and persistence after logout/login through
+HTTP requests. The existing email/password still authenticated, the
+containers were healthy, and temporary test data was removed. This was an
+HTTP smoke test, not a browser test.
 
 ### Generate coverage
 

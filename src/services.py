@@ -81,3 +81,13 @@ def get_catalog(q="", category="", status=""):
         "listings": search_listings(q, category, status),
         "categories": get_listing_categories(),
     }
+
+
+def update_display_name(user, name):
+    """Save a valid name for the signed-in user."""
+    cleaned_name = (name or "").strip()
+    if not 1 <= len(cleaned_name) <= 100:
+        raise ValueError("Name must be between 1 and 100 characters.")
+
+    user.name = cleaned_name
+    return save_user(user)
