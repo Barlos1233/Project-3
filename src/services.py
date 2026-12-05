@@ -4,6 +4,7 @@ from sqlalchemy.exc import IntegrityError
 
 from src.models import Listing, User
 from src.repositories import (
+    count_listings,
     delete_listing as delete_listing_record,
     get_listing_by_id,
     get_listing_categories,
@@ -13,6 +14,8 @@ from src.repositories import (
     save_user,
     search_listings,
 )
+
+PAGE_SIZE = 10
 
 
 class DuplicateEmailError(ValueError):
@@ -83,18 +86,51 @@ def create_listing(owner, title, description, category, location, date_lost):
     return save_listing(listing)
 
 
-def get_catalog(q="", category="", status=""):
-    """Check the filters and load matching listings."""
+class InvalidPageError(ValueError):
+    """Raised when the page number is not a positive whole number."""
+
+
+class PageOutOfRangeError(InvalidPageError):
+    """Raised when the page number is past the last available page."""
+
+
+def _parse_page(page):
+    """Turn the page text into a positive whole number."""
+    text = str(page).strip() or "1"
+    digits = text.lstrip("0")
+    if not (text.isascii() and text.isdigit()) or not digits:
+        raise InvalidPageError("Page must be a positive whole number.")
+    # A very long number is far past any real page and is not converted.
+    return int(digits) if len(digits) <= 9 else None
+
+
+def get_catalog(q="", category="", status="", page="1"):
+    """Check the filters and load one page of matching listings."""
     if len(q) > 200:
         raise ValueError("Search must be 200 characters or fewer.")
     if len(category) > 100:
         raise ValueError("Category must be 100 characters or fewer.")
     if status not in ("", "Lost", "Found"):
         raise ValueError("Choose Lost, Found, or All statuses.")
+    page_number = _parse_page(page)
+
+    total = count_listings(q, category, status)
+    pages = max(1, -(-total // PAGE_SIZE))
+    if page_number is None or page_number > pages:
+        raise PageOutOfRangeError(
+            f"Page {str(page).strip()[:12]} does not exist. "
+            f"This catalog has {pages} page{'s' if pages != 1 else ''}."
+        )
 
     return {
-        "listings": search_listings(q, category, status),
+        "listings": search_listings(
+            q, category, status,
+            limit=PAGE_SIZE, offset=(page_number - 1) * PAGE_SIZE,
+        ),
         "categories": get_listing_categories(),
+        "page": page_number,
+        "pages": pages,
+        "total": total,
     }
 
 
