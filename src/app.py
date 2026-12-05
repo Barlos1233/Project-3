@@ -8,7 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from src.extensions import csrf, db
 from src.routes import bp
-from src.services import get_catalog
+from src.services import InvalidPageError, PageOutOfRangeError, get_catalog
 
 
 def create_app(test_config=None) -> Flask:
@@ -45,12 +45,24 @@ def create_app(test_config=None) -> Flask:
             name: request.args.get(name, "").strip()
             for name in ("q", "category", "status")
         }
-        catalog = {"listings": [], "categories": []}
+        page = request.args.get("page", "1").strip() or "1"
+        catalog = {
+            "listings": [], "categories": [], "page": 1, "pages": 1,
+        }
         filter_error = None
+        page_error = False
         status_code = 200
 
         try:
-            catalog = get_catalog(**filters)
+            catalog = get_catalog(**filters, page=page)
+        except PageOutOfRangeError as error:
+            filter_error = str(error)
+            page_error = True
+            status_code = 404
+        except InvalidPageError as error:
+            filter_error = str(error)
+            page_error = True
+            status_code = 400
         except ValueError as error:
             filter_error = str(error)
             status_code = 400
@@ -67,6 +79,7 @@ def create_app(test_config=None) -> Flask:
             **catalog,
             **filters,
             filter_error=filter_error,
+            page_error=page_error,
         ), status_code
 
     @app.get("/health")

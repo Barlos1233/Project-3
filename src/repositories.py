@@ -46,8 +46,8 @@ def get_all_listings_newest_first():
     return search_listings()
 
 
-def search_listings(q="", category="", status=""):
-    """Find matching listings and keep the newest ones first."""
+def _filtered_listings(q="", category="", status=""):
+    """Build the query shared by searching and counting."""
     query = db.select(Listing)
 
     if q:
@@ -59,8 +59,22 @@ def search_listings(q="", category="", status=""):
         query = query.where(Listing.category == category)
     if status:
         query = query.where(Listing.status == status)
+    return query
 
-    query = query.order_by(Listing.created_at.desc(), Listing.id.desc())
+
+def count_listings(q="", category="", status=""):
+    """Count every listing that matches the search and filters."""
+    matching = _filtered_listings(q, category, status).subquery()
+    return db.session.scalar(db.select(db.func.count()).select_from(matching))
+
+
+def search_listings(q="", category="", status="", limit=None, offset=0):
+    """Find matching listings, newest first, optionally one page at a time."""
+    query = _filtered_listings(q, category, status).order_by(
+        Listing.created_at.desc(), Listing.id.desc()
+    )
+    if limit is not None:
+        query = query.limit(limit).offset(offset)
     return db.session.scalars(query).all()
 
 
