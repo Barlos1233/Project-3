@@ -1,16 +1,32 @@
 # Handles accounts and lost-item listing routes. Author: Mason, Baset, Copilot
 
 from flask import (
-    Blueprint, current_app, flash, redirect, render_template, request,
+    Blueprint, abort, current_app, flash, redirect, render_template, request,
     g, session, url_for,
 )
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.auth import load_current_user, login_required
-from src.forms import ListingForm, LoginForm, RegistrationForm
+from src.forms import (
+    EditListingForm,
+    ListingForm,
+    LoginForm,
+    RegistrationForm,
+)
 from src.services import (
-    DuplicateEmailError, InvalidCredentialsError, authenticate_user,
-    create_listing as create_listing_service, register_user,
+    DuplicateEmailError,
+    InvalidCredentialsError,
+    ListingAlreadyFoundError,
+    ListingNotFoundError,
+    ListingPermissionError,
+    authenticate_user,
+    create_listing as create_listing_service,
+    delete_listing as delete_listing_service,
+    get_owned_listing,
+    get_user_listings,
+    mark_listing_found,
+    register_user,
+    update_listing,
 )
 
 bp = Blueprint("main", __name__)
@@ -109,3 +125,97 @@ def create_listing():
     # Show field errors for invalid submissions.
     status = 400 if request.method == "POST" else 200
     return render_template("create_listing.html", form=form), status
+
+
+def _owned_listing_or_abort(listing_id):
+    """Load the signed-in user's listing or stop with 404 / 403."""
+    try:
+        return get_owned_listing(listing_id, g.user)
+    except ListingNotFoundError:
+        abort(404)
+    except ListingPermissionError:
+        abort(403)
+
+
+@bp.get("/listings/mine")
+@login_required
+def my_listings():
+    """US5: show only the signed-in user's own listings."""
+    return render_template(
+        "my_listings.html", listings=get_user_listings(g.user)
+    )
+
+
+@bp.route("/listings/<int:listing_id>/edit", methods=["GET", "POST"])
+@login_required
+def edit_listing(listing_id):
+    """US5: show the edit form and save changes to an owned listing."""
+    listing = _owned_listing_or_abort(listing_id)
+    form = EditListingForm(obj=listing)
+
+    if form.validate_on_submit():
+        try:
+            update_listing(
+                listing_id,
+                g.user,
+                form.title.data,
+                form.description.data,
+                form.category.data,
+                form.location.data,
+                form.date_lost.data,
+            )
+        except SQLAlchemyError:
+            current_app.logger.exception(
+                "Listing update database operation failed"
+            )
+            flash("Listing update is temporarily unavailable.")
+            return render_template(
+                "edit_listing.html", form=form, listing=listing
+            ), 503
+        else:
+            flash(f'"{form.title.data}" was updated.')
+            return redirect(url_for("main.my_listings"))
+
+    status = 400 if request.method == "POST" else 200
+    return render_template(
+        "edit_listing.html", form=form, listing=listing
+    ), status
+
+
+@bp.post("/listings/<int:listing_id>/delete")
+@login_required
+def delete_listing(listing_id):
+    """US5: permanently delete an owned listing."""
+    listing = _owned_listing_or_abort(listing_id)
+    title = listing.title
+
+    try:
+        delete_listing_service(listing_id, g.user)
+    except SQLAlchemyError:
+        current_app.logger.exception(
+            "Listing delete database operation failed"
+        )
+        flash("Listing deletion is temporarily unavailable.")
+        return redirect(url_for("main.my_listings"))
+    flash(f'"{title}" was deleted.')
+    return redirect(url_for("main.my_listings"))
+
+
+@bp.post("/listings/<int:listing_id>/found")
+@login_required
+def mark_found(listing_id):
+    """US6: mark an owned listing as Found."""
+    _owned_listing_or_abort(listing_id)
+
+    try:
+        listing = mark_listing_found(listing_id, g.user)
+    except ListingAlreadyFoundError as error:
+        flash(str(error))
+    except SQLAlchemyError:
+        current_app.logger.exception(
+            "Listing status database operation failed"
+        )
+        flash("Status update is temporarily unavailable.")
+    else:
+        flash(f'"{listing.title}" was marked as found.')
+    return redirect(url_for("main.my_listings"))

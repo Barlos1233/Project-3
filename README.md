@@ -17,8 +17,8 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US2: Log in and log out | Implemented and merged in PR #3 |
 | US3: Create a lost item listing | Implemented and merged in PR #5 |
 | US4: Browse lost item listings | Most behavior is implemented; team acceptance review is pending |
-| US5: Edit and delete a listing | Not implemented yet |
-| US6: Mark an item as found | Not implemented yet |
+| US5: Edit and delete a listing | Implemented |
+| US6: Mark an item as found | Implemented |
 
 The current catalog requires users to log in. Confirm that access rule during
 the US4 acceptance review. US5 and US6 routes and page behavior remain future
@@ -252,10 +252,11 @@ tests use isolated in-memory SQLite databases, not the development database.
 | GET, POST | `/login` | Authenticate a user |
 | POST | `/logout` | Log out |
 | GET, POST | `/listings/create` | Create a listing while signed in |
+| GET | `/listings/mine` | Show the signed-in user's listings |
+| GET, POST | `/listings/<id>/edit` | Edit an owned listing |
+| POST | `/listings/<id>/delete` | Delete an owned listing |
+| POST | `/listings/<id>/found` | Mark an owned listing as found |
 | GET | `/health` | Check the database connection |
-
-The personal-listing, edit, delete, and mark-found routes are planned for
-US5 and US6. They are not available yet.
 
 ## Run locally with Docker
 

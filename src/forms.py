@@ -79,3 +79,9 @@ class ListingForm(FlaskForm):
         format="%Y-%m-%d",
     )
     submit = SubmitField("Create listing")
+
+
+class EditListingForm(ListingForm):
+    """Reuse the listing fields and validation for editing (US5)."""
+
+    submit = SubmitField("Save changes")

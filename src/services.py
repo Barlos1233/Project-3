@@ -1,9 +1,16 @@
-# Creates accounts and lost-item listings. Author: Mason, Baset, Copilot
+# Creates accounts and manages listings. Author: Mason, Baset, Copilot
 
 from sqlalchemy.exc import IntegrityError
 
 from src.models import Listing, User
-from src.repositories import get_user_by_email, save_listing, save_user
+from src.repositories import (
+    delete_listing as delete_listing_record,
+    get_listing_by_id,
+    get_listings_by_owner_newest_first,
+    get_user_by_email,
+    save_listing,
+    save_user,
+)
 
 
 class DuplicateEmailError(ValueError):
@@ -12,6 +19,18 @@ class DuplicateEmailError(ValueError):
 
 class InvalidCredentialsError(ValueError):
     """Report an unknown email or an incorrect password."""
+
+
+class ListingNotFoundError(LookupError):
+    """Report a listing id that does not exist."""
+
+
+class ListingPermissionError(PermissionError):
+    """Report an attempt to change a listing owned by someone else."""
+
+
+class ListingAlreadyFoundError(ValueError):
+    """Report an attempt to mark a listing that is already Found."""
 
 
 def register_user(name, email, password):
@@ -59,4 +78,64 @@ def create_listing(owner, title, description, category, location, date_lost):
         date_lost=date_lost,
         status="Lost",
     )
+    return save_listing(listing)
+
+
+def get_user_listings(user):
+    """US5: return only the listings that belong to the given user."""
+    return get_listings_by_owner_newest_first(user.id)
+
+
+def get_owned_listing(listing_id, user):
+    """Return a listing if it exists and belongs to the user.
+
+    Every edit, delete, and status change goes through this check so that
+    one user can never modify another user's listing.
+    """
+    listing = get_listing_by_id(listing_id)
+
+    if listing is None:
+        raise ListingNotFoundError("Listing not found.")
+    if listing.user_id != user.id:
+        raise ListingPermissionError(
+            "You can only change your own listings."
+        )
+
+    return listing
+
+
+def update_listing(
+    listing_id,
+    user,
+    title,
+    description,
+    category,
+    location,
+    date_lost,
+):
+    """US5: apply edited fields to a listing owned by the user."""
+    listing = get_owned_listing(listing_id, user)
+
+    listing.title = title.strip()
+    listing.description = description.strip()
+    listing.category = category.strip()
+    listing.location = location.strip()
+    listing.date_lost = date_lost
+    return save_listing(listing)
+
+
+def delete_listing(listing_id, user):
+    """US5: delete a listing owned by the user."""
+    listing = get_owned_listing(listing_id, user)
+    delete_listing_record(listing)
+
+
+def mark_listing_found(listing_id, user):
+    """US6: change an owned listing's status from Lost to Found."""
+    listing = get_owned_listing(listing_id, user)
+
+    if listing.status == "Found":
+        raise ListingAlreadyFoundError("This item is already marked found.")
+
+    listing.status = "Found"
     return save_listing(listing)
