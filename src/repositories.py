@@ -1,5 +1,5 @@
 # Finds, saves, and deletes users and listings. Author: Mason, Baset
-
+from sqlalchemy import or_
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.extensions import db
@@ -43,9 +43,31 @@ def save_listing(listing):
 
 def get_all_listings_newest_first():
     """Return every listing ordered by its most recent creation time."""
-    # The catalog uses this query so recently reported items appear first.
+    return search_listings()
+
+
+def search_listings(q="", category="", status=""):
+    """Find matching listings and keep the newest ones first."""
+    query = db.select(Listing)
+
+    if q:
+        query = query.where(or_(
+            Listing.title.icontains(q, autoescape=True),
+            Listing.description.icontains(q, autoescape=True),
+        ))
+    if category:
+        query = query.where(Listing.category == category)
+    if status:
+        query = query.where(Listing.status == status)
+
+    query = query.order_by(Listing.created_at.desc(), Listing.id.desc())
+    return db.session.scalars(query).all()
+
+
+def get_listing_categories():
+    """Get category choices from the full catalog."""
     return db.session.scalars(
-        db.select(Listing).order_by(Listing.created_at.desc())
+        db.select(Listing.category).distinct().order_by(Listing.category)
     ).all()
 
 
@@ -59,7 +81,7 @@ def get_listings_by_owner_newest_first(user_id):
     return db.session.scalars(
         db.select(Listing)
         .where(Listing.user_id == user_id)
-        .order_by(Listing.created_at.desc())
+        .order_by(Listing.created_at.desc(), Listing.id.desc())
     ).all()
 
 

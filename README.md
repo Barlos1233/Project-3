@@ -16,13 +16,20 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US1: Register an account | Implemented and merged in PR #2 |
 | US2: Log in and log out | Implemented and merged in PR #3 |
 | US3: Create a lost item listing | Implemented and merged in PR #5 |
-| US4: Browse lost item listings | Most behavior is implemented; team acceptance review is pending |
-| US5: Edit and delete a listing | Implemented |
-| US6: Mark an item as found | Implemented |
+| US4: Browse lost item listings | Implemented by Saran Sukumar on `saran-us4`; catalog behavior verified; acceptance review is pending on login policy |
+| US5: Edit and delete a listing | Implemented on `US5-and-US6`; PR #13 under review |
+| US6: Mark an item as found | Implemented on `US5-and-US6`; PR #13 under review |
+| US7: Search and filter listings (Optional) | Implemented on the feature branch; review pending |
+| US8: View an individual listing (Optional) | Planned for Sprint 3; not implemented |
+| US9: Update my display name (Optional) | Implemented and tested on `us9-display-name`; review/merge pending |
+| US10: Browse listings across pages (Optional) | Planned for Sprint 3; not implemented |
+| US11: Save and manage bookmarked listings (Optional) | Planned for Sprint 3; blocked until US5 is merged |
 
 The current catalog requires users to log in. Confirm that access rule during
-the US4 acceptance review. US5 and US6 routes and page behavior remain future
-work; their presence in a diagram does not mean they are implemented.
+the US4 acceptance review. US5 and US6 are implemented on `US5-and-US6` and
+under review in PR #13. US9
+updates the existing `User.name` field and does not change account email or
+password. US8, US10, and US11 remain unimplemented; US11 also depends on US5.
 
 ## Use case diagram
 
@@ -36,6 +43,8 @@ flowchart LR
         Create((Create listing))
         Manage((Edit / delete own listing))
         Found((Mark own item found))
+        Search((Search and filter listings))
+        Profile((Update my display name))
     end
     CampusUser --- Register
     CampusUser --- Auth
@@ -43,11 +52,17 @@ flowchart LR
     CampusUser --- Create
     CampusUser --- Manage
     CampusUser --- Found
+    CampusUser --- Search
+    CampusUser --- Profile
 ```
+
+The diagram retains all required stories (US1–US6) and shows the optional
+features implemented on branches (US7 and US9). Planned-only US8, US10, and
+US11 are omitted.
 
 PlantUML source: [uml/use-case.wsd](uml/use-case.wsd).
 
-## User stories
+## Required user stories
 
 ### US1: Register an account
 
@@ -129,9 +144,10 @@ Acceptance criteria:
 4. The catalog displays the updated status.
 5. Users cannot change the status of another user's listings.
 
-## Product backlog
+## Required product backlog
 
-All six stories are required. Business value uses a 1–10 scale.
+US1–US6 are required. Business value uses a 1–10 scale.
+Optional candidates are listed separately below.
 
 To make the priority scores reproducible, use:
 **Priority = business value - dependency penalty.**
@@ -152,14 +168,141 @@ even if two stories have the same priority score.
 | US4 | Browse listings | 9 | 2 | US3 | 7 |
 | US5 | Edit/delete listing | 8 | 3 | US2, US3 | 6 |
 | US6 | Mark item as found | 9 | 2 | US2, US3 | 7 |
-| **Total** | | | **16** | | |
+| **Required total** | | | **16** | | |
+
+## Optional stretch backlog
+
+US7–US11 are optional stories planned for Sprint 3. US7 and US9 have
+implementation on feature branches; US8, US10, and US11 remain unimplemented.
+US1–US6 remain the required project scope.
+
+Before selecting an optional story, agree on an owner, confirm the estimate,
+and add the work to the sprint plan. Required work takes priority.
+
+The business values and estimates below are proposed planning values.
+Priority uses the same dependency-penalty rule as the required backlog.
+
+| ID | Optional story | Business value | Story points | Dependencies | Priority | Owner | Status |
+| --- | --- | ---: | ---: | --- | ---: | --- | --- |
+| US7 | Search and filter listings | 8 | 2 | US4 | 6 | Mason | Implemented on feature branch; review pending |
+| US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | TBD | Planned for Sprint 3; not implemented |
+| US9 | Update my display name | 5 | 2 | US2 | 3 | Mason | Implemented and tested on feature branch; review pending |
+| US10 | Browse listings across pages | 5 | 2 | US4 | 3 | TBD | Planned for Sprint 3; not implemented |
+| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | TBD | Planned for Sprint 3; blocked until US5 is merged |
+
+The optional stories total 11 estimated points and are planned for Sprint 3.
+US7 and US9 have implementation work on feature branches; US8, US10, and
+US11 remain to be implemented. US11 depends on US5, which is implemented on
+`US5-and-US6` and waiting to be merged. Keep this optional scope separate from the 16-point required
+baseline and the original Sprint 2 proposal.
+
+When an optional story is selected, record the added scope on that date.
+Keep the original project baseline and previously recorded sprint results.
+
+Status meanings:
+
+- Not selected: available idea with no current commitment.
+- Selected: assigned to an owner and included in the sprint plan.
+- Planned for Sprint 3: included in the Sprint 3 scope; capacity and
+  dependency gates still need confirmation.
+- In progress: implementation or testing is underway.
+- Implemented on feature branch: code and tests exist, but review and merge
+  into `dev` are still pending.
+- Complete: acceptance criteria pass, tests pass, and the reviewed pull
+  request has been merged into dev.
+
+### US7: Search and filter listings (Optional)
+
+As a campus member, I want to search and filter the catalog so that I can
+find listings related to my missing belongings.
+
+Acceptance criteria:
+
+1. Signed-in users can search listing titles and descriptions using
+   case-insensitive text matching.
+2. Users can filter listings by category and by Lost or Found status.
+3. Search and filters can be combined, and results match all selected
+   conditions.
+4. Matching listings remain ordered from newest to oldest.
+5. A clear message appears when no listings match.
+6. Clearing the search and filters restores the full catalog.
+
+### US8: View an individual listing (Optional)
+
+As a campus member, I want each listing to have its own page so that I can
+open, revisit, or share a specific item report.
+
+Acceptance criteria:
+
+1. Clicking a listing in the catalog opens the correct listing's detail
+   page.
+2. The page displays the title, description, category, location, date lost,
+   and current status.
+3. Each listing has a stable URL that opens the same listing when revisited
+   or shared.
+4. Detail pages follow the application's existing login requirement.
+5. A missing or deleted listing displays a helpful 404 page.
+6. Users can return to the catalog from the detail page.
+
+### US9: Update my display name (Optional)
+
+As a registered user, I want to update my display name so that my account
+shows the name I currently use.
+
+Acceptance criteria:
+
+1. Signed-in users can access a form for changing their own display name.
+2. Leading and trailing whitespace is removed, and the name must contain
+   between 1 and 100 characters after trimming.
+3. Invalid names display an error without changing the saved name.
+4. A valid change is saved and remains after logging out and back in.
+5. The updated name appears in the navigation and other places that display
+   the account name.
+6. Users cannot change another user's name through this feature.
+7. Changing the display name does not change the account's email or password.
+
+### US10: Browse listings across pages (Optional)
+
+As a campus member, I want the catalog divided into pages so that I can
+browse a large number of reports without one long page.
+
+Acceptance criteria:
+
+1. Each catalog page displays at most 10 listings.
+2. Next and Previous controls allow users to move between available pages.
+3. Listings remain in a consistent newest-first order.
+4. For an unchanged set of listings, each matching listing appears exactly
+   once across the pages.
+5. An empty catalog displays a clear message.
+6. Invalid or nonexistent page numbers display a helpful message instead
+   of causing a server error.
+7. If US7 is implemented, changing pages preserves the current search and
+   filter selections.
+
+### US11: Save and manage bookmarked listings (Optional)
+
+As a registered user, I want to bookmark listings so that I can return to
+reports that might match my missing belongings.
+
+Acceptance criteria:
+
+1. Signed-in users can save a listing to their own bookmarked list.
+2. Saving the same listing more than once does not create duplicate
+   bookmarks.
+3. Users can view their bookmarked listings after logging out and back in.
+4. Users can remove a bookmark without deleting the original listing.
+5. Users can only view and manage their own bookmarked list.
+6. Saved entries display the listing's current information and status.
+7. Deleting a listing does not leave broken entries or prevent the owner
+   from deleting it.
 
 ## Sprint plan and progress
 
 | Sprint | Scope | Planned points | Current evidence |
 | --- | --- | ---: | --- |
 | Sprint 1 | US1, US2, US3 | 9 | All three stories merged into dev |
-| Sprint 2 | US4, US5, US6 | 7 | Catalog acceptance review and listing management remain |
+| Sprint 2 | US4, US5, US6 | 7 | US5/US6 are implemented on `US5-and-US6` (PR #13 under review); acceptance review remains; optional scope is planned for Sprint 3 |
+| Sprint 3 | Optional US7–US11 | 11 estimated | US7/US9 are on feature branches; US8/US10/US11 remain; US11 waits on US5 |
 
 The team coordinated through Teams messages. See the planning notes for
 recorded dates and participants. Do not treat chat coordination as evidence
@@ -168,6 +311,9 @@ details should be agreed and recorded by the team.
 
 Actual remaining points are **16 at the start** and **7 after Sprint 1**.
 Zero remaining after Sprint 2 is a target until that work is accepted.
+US7–US11 add 11 optional points; they do not change the required-story
+baseline or historical burndown. Their proposed Sprint 3 plan is documented in
+[scrum/sprint_3/planning.md](scrum/sprint_3/planning.md).
 
 ![Project burndown chart](pics/burndown.png)
 
@@ -247,11 +393,12 @@ tests use isolated in-memory SQLite databases, not the development database.
 
 | Method | Route | Purpose |
 | --- | --- | --- |
-| GET | `/` | Show the catalog to signed-in users |
+| GET | `/` | Show the signed-in catalog with optional text, category, and status filters |
 | GET, POST | `/register` | Register an account |
 | GET, POST | `/login` | Authenticate a user |
 | POST | `/logout` | Log out |
 | GET, POST | `/listings/create` | Create a listing while signed in |
+| GET, POST | `/profile` | Update the signed-in user's display name |
 | GET | `/listings/mine` | Show the signed-in user's listings |
 | GET, POST | `/listings/<id>/edit` | Edit an owned listing |
 | POST | `/listings/<id>/delete` | Delete an owned listing |
@@ -318,9 +465,44 @@ logging in are setup steps; the functionality under test is US3.
 | Each required listing field is blank | Field error appears; catalog remains empty | Passed for all five fields |
 | Anonymous visitor requests the form | Redirect to login | Passed |
 
-The registration and login suites provide additional regression checks.
-Before marking US4 complete, verify all its acceptance criteria, including
-multiple-item order, empty results, every displayed field, and Found status.
+US4 checks now cover all displayed fields, both Lost and Found status,
+newest-first ordering, and the empty-catalog message. The Docker Compose
+HTTP smoke check also verified catalog content and the signed-out redirect.
+The remaining acceptance decision is whether catalog browsing should require
+login; signed-out visitors currently redirect to `/login`.
+
+### Search and filter tests
+
+File: [tests/test_catalog_filters.py](tests/test_catalog_filters.py).
+
+These tests check title and description searches, category and status
+filters, combined filters, newest-first ordering, empty results, and
+clearing filters. They also check login protection, invalid input, and
+database-error handling.
+
+Automated validation on December 3, 2026: 58 tests passed, Flake8 passed,
+and application-only statement coverage was approximately 93%.
+These tests used an isolated SQLite database.
+
+US7 Docker/browser test results passed.
+
+### Display name update tests
+
+File: [tests/test_profile.py](tests/test_profile.py).
+
+The tests cover login protection, trimming and length boundaries, invalid
+input without changing the saved name, persistence after logging out and
+back in, CSRF validation, attempts to change another user's account or
+credentials, and database failure handling.
+
+Automated validation on December 4, 2026: **76 tests passed**, Flake8 passed,
+and application-only statement coverage was **93%**.
+
+Docker/PostgreSQL verification on December 4 exercised registration, login,
+invalid and valid name changes, and persistence after logout/login through
+HTTP requests. The existing email/password still authenticated, the
+containers were healthy, and temporary test data was removed. This was an
+HTTP smoke test, not a browser test.
 
 ### Generate coverage
 

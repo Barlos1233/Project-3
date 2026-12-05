@@ -1,6 +1,10 @@
 # Tests editing, deleting, and marking listings found. Author: Project Team
 
+from datetime import datetime, timezone
+import re
+
 import pytest
+from sqlalchemy.exc import SQLAlchemyError
 
 from src.extensions import db
 from src.models import Listing
@@ -165,4 +169,72 @@ def test_other_user_cannot_mark_listing_found(
     response = other_client.post(f"/listings/{owner_listing}/found")
 
     assert response.status_code == 403
+    assert db.session.get(Listing, owner_listing).status == "Lost"
+
+
+# ---------- ordering and database failures ----------
+
+def test_my_listings_breaks_time_ties_by_newest_id(client, owner_listing):
+    create_listing(client, title="Second item")
+    create_listing(client, title="Third item")
+    same_time = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    for listing in db.session.scalars(db.select(Listing)):
+        listing.created_at = same_time
+    db.session.commit()
+
+    page = client.get("/listings/mine").get_data(as_text=True)
+
+    assert re.findall(r"<h3>(.*?)</h3>", page) == [
+        "Third item", "Second item", "Blue backpack",
+    ]
+
+
+def raise_database_error(*args, **kwargs):
+    raise SQLAlchemyError("private database details")
+
+
+def test_edit_database_failure_shows_friendly_error(
+    client, owner_listing, monkeypatch
+):
+    monkeypatch.setattr("src.routes.update_listing", raise_database_error)
+
+    response = client.post(
+        f"/listings/{owner_listing}/edit",
+        data={**VALID_LISTING, "title": "Changed title"},
+    )
+
+    assert response.status_code == 503
+    assert b"Listing update is temporarily unavailable." in response.data
+    assert b"private database details" not in response.data
+    db.session.expire_all()
+    assert db.session.get(Listing, owner_listing).title == "Blue backpack"
+
+
+def test_delete_database_failure_keeps_listing_and_explains(
+    client, owner_listing, monkeypatch
+):
+    monkeypatch.setattr(
+        "src.routes.delete_listing_service", raise_database_error
+    )
+
+    response = client.post(
+        f"/listings/{owner_listing}/delete", follow_redirects=True
+    )
+
+    assert b"Listing deletion is temporarily unavailable." in response.data
+    assert b"private database details" not in response.data
+    assert db.session.get(Listing, owner_listing) is not None
+
+
+def test_mark_found_database_failure_keeps_status_and_explains(
+    client, owner_listing, monkeypatch
+):
+    monkeypatch.setattr("src.routes.mark_listing_found", raise_database_error)
+
+    response = client.post(
+        f"/listings/{owner_listing}/found", follow_redirects=True
+    )
+
+    assert b"Status update is temporarily unavailable." in response.data
+    assert b"private database details" not in response.data
     assert db.session.get(Listing, owner_listing).status == "Lost"

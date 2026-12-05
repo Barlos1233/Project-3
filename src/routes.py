@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from src.auth import load_current_user, login_required
 from src.forms import (
+    DisplayNameForm,
     EditListingForm,
     ListingForm,
     LoginForm,
@@ -26,6 +27,7 @@ from src.services import (
     get_user_listings,
     mark_listing_found,
     register_user,
+    update_display_name,
     update_listing,
 )
 
@@ -125,6 +127,33 @@ def create_listing():
     # Show field errors for invalid submissions.
     status = 400 if request.method == "POST" else 200
     return render_template("create_listing.html", form=form), status
+
+
+@bp.route("/profile", methods=["GET", "POST"])
+@login_required
+def profile():
+    """Let the signed-in user change their own display name."""
+    form = DisplayNameForm()
+    if request.method == "GET":
+        form.name.data = g.user.name
+
+    if form.validate_on_submit():
+        try:
+            update_display_name(g.user, form.name.data)
+        except ValueError as error:
+            form.name.errors.append(str(error))
+        except SQLAlchemyError:
+            current_app.logger.exception("Display name update failed")
+            return (
+                "Your name could not be saved. Please try again.",
+                503,
+            )
+        else:
+            flash("Display name updated.")
+            return redirect(url_for("main.profile"))
+
+    status = 400 if request.method == "POST" else 200
+    return render_template("profile.html", form=form), status
 
 
 def _owned_listing_or_abort(listing_id):
