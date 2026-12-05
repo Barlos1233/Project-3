@@ -17,17 +17,17 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US2: Log in and log out | Implemented and merged in PR #3 |
 | US3: Create a lost item listing | Implemented and merged in PR #5 |
 | US4: Browse lost item listings | Implemented by Saran Sukumar on `saran-us4`; catalog behavior verified; acceptance review is pending on login policy |
-| US5: Edit and delete a listing | Not implemented yet |
-| US6: Mark an item as found | Not implemented yet |
+| US5: Edit and delete a listing | Implemented on `US5-and-US6`; PR #13 under review |
+| US6: Mark an item as found | Implemented on `US5-and-US6`; PR #13 under review |
 | US7: Search and filter listings (Optional) | Implemented on the feature branch; review pending |
 | US8: View an individual listing (Optional) | Planned for Sprint 3; not implemented |
 | US9: Update my display name (Optional) | Implemented and tested on `us9-display-name`; review/merge pending |
 | US10: Browse listings across pages (Optional) | Planned for Sprint 3; not implemented |
-| US11: Save and manage bookmarked listings (Optional) | Planned for Sprint 3; blocked until US5 is complete |
+| US11: Save and manage bookmarked listings (Optional) | Planned for Sprint 3; blocked until US5 is merged |
 
 The current catalog requires users to log in. Confirm that access rule during
-the US4 acceptance review. US5 and US6 routes and page behavior remain future
-work; their presence in a diagram does not mean they are implemented. US9
+the US4 acceptance review. US5 and US6 are implemented on `US5-and-US6` and
+under review in PR #13. US9
 updates the existing `User.name` field and does not change account email or
 password. US8, US10, and US11 remain unimplemented; US11 also depends on US5.
 
@@ -188,12 +188,12 @@ Priority uses the same dependency-penalty rule as the required backlog.
 | US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | TBD | Planned for Sprint 3; not implemented |
 | US9 | Update my display name | 5 | 2 | US2 | 3 | Mason | Implemented and tested on feature branch; review pending |
 | US10 | Browse listings across pages | 5 | 2 | US4 | 3 | TBD | Planned for Sprint 3; not implemented |
-| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | TBD | Planned for Sprint 3; blocked until US5 is complete |
+| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | TBD | Planned for Sprint 3; blocked until US5 is merged |
 
 The optional stories total 11 estimated points and are planned for Sprint 3.
 US7 and US9 have implementation work on feature branches; US8, US10, and
-US11 remain to be implemented. US11 depends on US5, which is not yet
-implemented. Keep this optional scope separate from the 16-point required
+US11 remain to be implemented. US11 depends on US5, which is implemented on
+`US5-and-US6` and waiting to be merged. Keep this optional scope separate from the 16-point required
 baseline and the original Sprint 2 proposal.
 
 When an optional story is selected, record the added scope on that date.
@@ -301,7 +301,7 @@ Acceptance criteria:
 | Sprint | Scope | Planned points | Current evidence |
 | --- | --- | ---: | --- |
 | Sprint 1 | US1, US2, US3 | 9 | All three stories merged into dev |
-| Sprint 2 | US4, US5, US6 | 7 | Required-work acceptance review and listing management remain; optional scope is planned for Sprint 3 |
+| Sprint 2 | US4, US5, US6 | 7 | US5/US6 are implemented on `US5-and-US6` (PR #13 under review); acceptance review remains; optional scope is planned for Sprint 3 |
 | Sprint 3 | Optional US7–US11 | 11 estimated | US7/US9 are on feature branches; US8/US10/US11 remain; US11 waits on US5 |
 
 The team coordinated through Teams messages. See the planning notes for
@@ -399,10 +399,11 @@ tests use isolated in-memory SQLite databases, not the development database.
 | POST | `/logout` | Log out |
 | GET, POST | `/listings/create` | Create a listing while signed in |
 | GET, POST | `/profile` | Update the signed-in user's display name |
+| GET | `/listings/mine` | Show the signed-in user's listings |
+| GET, POST | `/listings/<id>/edit` | Edit an owned listing |
+| POST | `/listings/<id>/delete` | Delete an owned listing |
+| POST | `/listings/<id>/found` | Mark an owned listing as found |
 | GET | `/health` | Check the database connection |
-
-The personal-listing, edit, delete, and mark-found routes are planned for
-US5 and US6. They are not available yet.
 
 ## Run locally with Docker
 

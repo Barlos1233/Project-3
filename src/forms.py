@@ -90,3 +90,9 @@ class DisplayNameForm(FlaskForm):
         validators=[DataRequired(), Length(min=1, max=100)],
     )
     submit = SubmitField("Save name")
+
+
+class EditListingForm(ListingForm):
+    """Reuse the listing fields and validation for editing (US5)."""
+
+    submit = SubmitField("Save changes")

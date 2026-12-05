@@ -1,1 +1,37 @@
-<!-- Placeholder for the user listings page. Author: Project Team -->
+<!-- Signed-in user's own listings for US5 and US6. Author: Project Team -->
+{% extends "base.html" %}
+{% block title %}My listings - Campus Lost &amp; Found{% endblock %}
+{% block content %}
+<h1>My listings</h1>
+{% if listings %}
+  {% for listing in listings %}
+    <article>
+      <h3>{{ listing.title }}</h3>
+      <p>{{ listing.description }}</p>
+      <p>Category: {{ listing.category }}</p>
+      <p>Location: {{ listing.location }}</p>
+      <p>Date lost: {{ listing.date_lost }}</p>
+      <p>Status: {{ listing.status }}</p>
+      <a href="{{ url_for('main.edit_listing', listing_id=listing.id) }}">Edit</a>
+      {# State-changing actions use POST forms with a CSRF token. #}
+      {% if listing.status == "Lost" %}
+        <form method="post"
+              action="{{ url_for('main.mark_found', listing_id=listing.id) }}"
+              style="display:inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit">Mark as found</button>
+        </form>
+      {% endif %}
+      <form method="post"
+            action="{{ url_for('main.delete_listing', listing_id=listing.id) }}"
+            style="display:inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Delete</button>
+      </form>
+    </article>
+  {% endfor %}
+{% else %}
+  <p>You have not created any listings yet.</p>
+  <a href="{{ url_for('main.create_listing') }}">Create a listing</a>
+{% endif %}
+{% endblock %}

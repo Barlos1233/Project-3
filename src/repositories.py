@@ -1,4 +1,4 @@
-# Finds and saves users and listings in the database. Author: Mason, Baset
+# Finds, saves, and deletes users and listings. Author: Mason, Baset
 from sqlalchemy import or_
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -69,3 +69,27 @@ def get_listing_categories():
     return db.session.scalars(
         db.select(Listing.category).distinct().order_by(Listing.category)
     ).all()
+
+
+def get_listing_by_id(listing_id):
+    """Find a listing using its primary key, or return None."""
+    return db.session.get(Listing, listing_id)
+
+
+def get_listings_by_owner_newest_first(user_id):
+    """Return one account's listings ordered by most recent creation."""
+    return db.session.scalars(
+        db.select(Listing)
+        .where(Listing.user_id == user_id)
+        .order_by(Listing.created_at.desc(), Listing.id.desc())
+    ).all()
+
+
+def delete_listing(listing):
+    """Remove a listing, rolling back if the database rejects the delete."""
+    try:
+        db.session.delete(listing)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        raise
