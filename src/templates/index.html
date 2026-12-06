@@ -57,6 +57,8 @@
   {% for listing in listings %}
     <article>
       <h3>{{ listing.title }}</h3>
+      <p><a href="{{ url_for('main.listing_detail',
+                             listing_id=listing.id) }}">View listing details</a></p>
       <p>{{ listing.description }}</p>
       <p>Category: {{ listing.category }}</p>
       <p>Location: {{ listing.location }}</p>
