@@ -23,5 +23,13 @@ class Listing {
     +updated_at: datetime
 }
 
+class Bookmark {
+    +user_id: int
+    +listing_id: int
+    +created_at: datetime
+}
+
 User "1" -- "0..*" Listing : owns
+User "1" -- "0..*" Bookmark : saves
+Listing "1" -- "0..*" Bookmark : bookmarked by
 @enduml

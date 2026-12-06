@@ -37,3 +37,21 @@ Participants:
 
 Notes...
 
+## Daily scrum - December 6, 2026
+
+Participants: Carlos Viramontes
+
+- Created `us11-bookmarks` from the latest `origin/dev`, keeping the US11
+  changes on their own branch and separate from US8.
+- Implemented unique per-user bookmarks, catalog save controls, a private
+  bookmarks page, remove actions, and automatic cleanup when listings are
+  deleted.
+- Added nine focused tests. All 136 project tests pass locally and in a
+  Compose test container; Flake8 and `git diff --check` pass.
+- Exercised duplicate saves, bookmark persistence after re-login, current
+  listing data, removal without deleting the listing, and listing-deletion
+  cleanup against Compose PostgreSQL. Temporary test records were removed;
+  Compose remains healthy.
+- Next: review and merge `us11-bookmarks`.
+- Blockers: none identified.
+

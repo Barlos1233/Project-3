@@ -21,13 +21,16 @@ from src.services import (
     ListingNotFoundError,
     ListingPermissionError,
     authenticate_user,
+    add_bookmark as add_bookmark_service,
     create_listing as create_listing_service,
     delete_listing as delete_listing_service,
     get_listing,
+    get_user_bookmarks,
     get_owned_listing,
     get_user_listings,
     mark_listing_found,
     register_user,
+    remove_bookmark as remove_bookmark_service,
     update_display_name,
     update_listing,
 )
@@ -185,6 +188,51 @@ def listing_detail(listing_id):
     except ListingNotFoundError:
         return render_template("listing_not_found.html"), 404
     return render_template("listing_detail.html", listing=listing)
+
+
+@bp.get("/bookmarks")
+@login_required
+def bookmarks():
+    """US11: show only the signed-in user's saved listings."""
+    try:
+        listings = get_user_bookmarks(g.user)
+    except SQLAlchemyError:
+        current_app.logger.exception("Could not load bookmarks")
+        return "Bookmarks are temporarily unavailable. Please try again.", 503
+    return render_template("bookmarks.html", listings=listings)
+
+
+@bp.post("/listings/<int:listing_id>/bookmark")
+@login_required
+def add_bookmark(listing_id):
+    """US11: save a listing for the signed-in user."""
+    try:
+        added = add_bookmark_service(g.user, listing_id)
+    except ListingNotFoundError:
+        abort(404)
+    except SQLAlchemyError:
+        current_app.logger.exception("Could not save bookmark")
+        return "Bookmark could not be saved. Please try again.", 503
+
+    flash(
+        "Listing saved to bookmarks."
+        if added else "This listing is already bookmarked."
+    )
+    return redirect(url_for("index"))
+
+
+@bp.post("/bookmarks/<int:listing_id>/remove")
+@login_required
+def remove_bookmark(listing_id):
+    """US11: remove the signed-in user's bookmark, not its listing."""
+    try:
+        removed = remove_bookmark_service(g.user, listing_id)
+    except SQLAlchemyError:
+        current_app.logger.exception("Could not remove bookmark")
+        return "Bookmark could not be removed. Please try again.", 503
+
+    flash("Bookmark removed." if removed else "Bookmark was not saved.")
+    return redirect(url_for("main.bookmarks"))
 
 
 @bp.route("/listings/<int:listing_id>/edit", methods=["GET", "POST"])
