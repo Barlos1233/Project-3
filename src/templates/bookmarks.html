@@ -1,0 +1,27 @@
+<!-- Shows the signed-in user's saved listings. -->
+{% extends "base.html" %}
+{% block title %}Bookmarks - Campus Lost &amp; Found{% endblock %}
+{% block content %}
+<h1>Bookmarked listings</h1>
+{% if listings %}
+  {% for listing in listings %}
+    <article>
+      <h2>{{ listing.title }}</h2>
+      <p>{{ listing.description }}</p>
+      <p>Category: {{ listing.category }}</p>
+      <p>Location: {{ listing.location }}</p>
+      <p>Date lost: {{ listing.date_lost }}</p>
+      <p>Status: {{ listing.status }}</p>
+      <form method="post"
+            action="{{ url_for('main.remove_bookmark',
+                               listing_id=listing.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Remove bookmark</button>
+      </form>
+    </article>
+  {% endfor %}
+{% else %}
+  <p>You have not bookmarked any listings yet.</p>
+  <a href="{{ url_for('index') }}">Browse the catalog</a>
+{% endif %}
+{% endblock %}

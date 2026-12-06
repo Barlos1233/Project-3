@@ -64,6 +64,11 @@
       <p>Location: {{ listing.location }}</p>
       <p>Date lost: {{ listing.date_lost }}</p>
       <p>Status: {{ listing.status }}</p>
+      <form method="post"
+            action="{{ url_for('main.add_bookmark', listing_id=listing.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Save for later</button>
+      </form>
     </article>
   {% endfor %}
   <nav aria-label="Catalog pages">

@@ -3,7 +3,7 @@ from sqlalchemy import or_
 from sqlalchemy.exc import SQLAlchemyError
 
 from src.extensions import db
-from src.models import Listing, User
+from src.models import Bookmark, Listing, User
 
 
 def get_user_by_email(email):
@@ -88,6 +88,42 @@ def get_listing_categories():
 def get_listing_by_id(listing_id):
     """Find a listing using its primary key, or return None."""
     return db.session.get(Listing, listing_id)
+
+
+def get_bookmark_by_user_and_listing(user_id, listing_id):
+    """Find a user's saved bookmark for a listing."""
+    return db.session.get(Bookmark, (user_id, listing_id))
+
+
+def get_bookmarked_listings(user_id):
+    """Return one user's saved listings, newest bookmark first."""
+    return db.session.scalars(
+        db.select(Listing)
+        .join(Bookmark, Bookmark.listing_id == Listing.id)
+        .where(Bookmark.user_id == user_id)
+        .order_by(Bookmark.created_at.desc(), Listing.id.desc())
+    ).all()
+
+
+def save_bookmark(bookmark):
+    """Save a bookmark and roll back if the database rejects it."""
+    try:
+        db.session.add(bookmark)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        raise
+    return bookmark
+
+
+def delete_bookmark(bookmark):
+    """Remove a bookmark without deleting its listing."""
+    try:
+        db.session.delete(bookmark)
+        db.session.commit()
+    except SQLAlchemyError:
+        db.session.rollback()
+        raise
 
 
 def get_listings_by_owner_newest_first(user_id):

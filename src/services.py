@@ -2,14 +2,18 @@
 
 from sqlalchemy.exc import IntegrityError
 
-from src.models import Listing, User
+from src.models import Bookmark, Listing, User
 from src.repositories import (
     count_listings,
+    delete_bookmark as delete_bookmark_record,
     delete_listing as delete_listing_record,
+    get_bookmark_by_user_and_listing,
+    get_bookmarked_listings,
     get_listing_by_id,
     get_listing_categories,
     get_listings_by_owner_newest_first,
     get_user_by_email,
+    save_bookmark,
     save_listing,
     save_user,
     search_listings,
@@ -147,6 +151,39 @@ def update_display_name(user, name):
 def get_user_listings(user):
     """US5: return only the listings that belong to the given user."""
     return get_listings_by_owner_newest_first(user.id)
+
+
+def get_user_bookmarks(user):
+    """US11: return the listings bookmarked by one signed-in user."""
+    return get_bookmarked_listings(user.id)
+
+
+def add_bookmark(user, listing_id):
+    """Save a listing once for a user, including under concurrent requests."""
+    listing = get_listing_by_id(listing_id)
+    if listing is None:
+        raise ListingNotFoundError("Listing not found.")
+
+    if get_bookmark_by_user_and_listing(user.id, listing_id) is not None:
+        return False
+
+    bookmark = Bookmark(user=user, listing=listing)
+    try:
+        save_bookmark(bookmark)
+    except IntegrityError:
+        if get_bookmark_by_user_and_listing(user.id, listing_id) is not None:
+            return False
+        raise
+    return True
+
+
+def remove_bookmark(user, listing_id):
+    """Remove only the signed-in user's bookmark, if one exists."""
+    bookmark = get_bookmark_by_user_and_listing(user.id, listing_id)
+    if bookmark is None:
+        return False
+    delete_bookmark_record(bookmark)
+    return True
 
 
 def get_owned_listing(listing_id, user):
