@@ -46,6 +46,13 @@
 
 {% if filter_error %}
   <p role="alert">{{ filter_error }}</p>
+  {% if page_error %}
+    <p>
+      <a id="first-page"
+         href="{{ url_for('index', q=q or None, category=category or None,
+                          status=status or None) }}">Go to the first page</a>
+    </p>
+  {% endif %}
 {% elif listings %}
   {% for listing in listings %}
     <article>
@@ -57,6 +64,19 @@
       <p>Status: {{ listing.status }}</p>
     </article>
   {% endfor %}
+  <nav aria-label="Catalog pages">
+    {% if page > 1 %}
+      <a id="previous-page" rel="prev"
+         href="{{ url_for('index', q=q or None, category=category or None,
+                          status=status or None, page=page - 1) }}">Previous</a>
+    {% endif %}
+    <span>Page {{ page }} of {{ pages }}</span>
+    {% if page < pages %}
+      <a id="next-page" rel="next"
+         href="{{ url_for('index', q=q or None, category=category or None,
+                          status=status or None, page=page + 1) }}">Next</a>
+    {% endif %}
+  </nav>
 {% elif q or category or status %}
   <p>No listings match your search and filters.</p>
 {% else %}
