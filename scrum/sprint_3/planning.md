@@ -39,12 +39,13 @@ Keep optional work separate from the required 16-point baseline.
 
 ## Planning decisions and follow-up
 
-- US7 and US9 have implementation on feature branches; review and merge are
-  still pending.
-- US8, US10, and US11 still need implementation.
-- Confirm story owners, capacity, and dependency completion with the team.
-- Record actual completion and acceptance in the Sprint 3 review. Do not
-  double-count implementation already completed on the feature branches.
+- US7 (PR #10), US9 (PR #11), and US10 (PR #14) are merged into `dev`.
+- US8 is implemented on `us8-listing-details`; review and merge are pending.
+- US11 remains unimplemented. Its US5 prerequisite is merged; confirm US4
+  acceptance before finalizing the remaining dependency gate.
+- Confirm story owners and capacity with the team.
+- Record acceptance in the Sprint 3 review. Do not double-count work already
+  completed on feature branches.
 
 ## Board evidence
 

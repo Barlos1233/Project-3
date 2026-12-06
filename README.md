@@ -16,20 +16,20 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US1: Register an account | Implemented and merged in PR #2 |
 | US2: Log in and log out | Implemented and merged in PR #3 |
 | US3: Create a lost item listing | Implemented and merged in PR #5 |
-| US4: Browse lost item listings | Implemented by Saran Sukumar on `saran-us4`; catalog behavior verified; acceptance review is pending on login policy |
-| US5: Edit and delete a listing | Implemented on `US5-and-US6`; PR #13 under review |
-| US6: Mark an item as found | Implemented on `US5-and-US6`; PR #13 under review |
-| US7: Search and filter listings (Optional) | Implemented on the feature branch; review pending |
-| US8: View an individual listing (Optional) | Planned for Sprint 3; not implemented |
-| US9: Update my display name (Optional) | Implemented and tested on `us9-display-name`; review/merge pending |
-| US10: Browse listings across pages (Optional) | Planned for Sprint 3; not implemented |
-| US11: Save and manage bookmarked listings (Optional) | Planned for Sprint 3; blocked until US5 is merged |
+| US4: Browse lost item listings | Implemented and merged in PR #6; acceptance review is pending on login policy |
+| US5: Edit and delete a listing | Implemented and merged in PR #13 |
+| US6: Mark an item as found | Implemented and merged in PR #13 |
+| US7: Search and filter listings (Optional) | Implemented and merged in PR #10 |
+| US8: View an individual listing (Optional) | Implemented on `us8-listing-details`; review and merge pending |
+| US9: Update my display name (Optional) | Implemented and merged in PR #11 |
+| US10: Browse listings across pages (Optional) | Implemented and merged in PR #14 |
+| US11: Save and manage bookmarked listings (Optional) | Planned for Sprint 3; not implemented |
 
 The current catalog requires users to log in. Confirm that access rule during
-the US4 acceptance review. US5 and US6 are implemented on `US5-and-US6` and
-under review in PR #13. US9
-updates the existing `User.name` field and does not change account email or
-password. US8, US10, and US11 remain unimplemented; US11 also depends on US5.
+the US4 acceptance review. US5, US6, US7, US9, and US10 are merged into `dev`.
+US9 updates the existing `User.name` field and does not change account email
+or password. US8 is implemented on `us8-listing-details`, pending review and
+merge; US11 remains unimplemented.
 
 ## Use case diagram
 
@@ -44,6 +44,7 @@ flowchart LR
         Manage((Edit / delete own listing))
         Found((Mark own item found))
         Search((Search and filter listings))
+        Detail((View an individual listing))
         Profile((Update my display name))
     end
     CampusUser --- Register
@@ -53,12 +54,12 @@ flowchart LR
     CampusUser --- Manage
     CampusUser --- Found
     CampusUser --- Search
+    CampusUser --- Detail
     CampusUser --- Profile
 ```
 
-The diagram retains all required stories (US1–US6) and shows the optional
-features implemented on branches (US7 and US9). Planned-only US8, US10, and
-US11 are omitted.
+The diagram retains all required stories (US1–US6) and shows optional
+features US7–US10. Planned-only US11 is omitted.
 
 PlantUML source: [uml/use-case.wsd](uml/use-case.wsd).
 
@@ -172,8 +173,9 @@ even if two stories have the same priority score.
 
 ## Optional stretch backlog
 
-US7–US11 are optional stories planned for Sprint 3. US7 and US9 have
-implementation on feature branches; US8, US10, and US11 remain unimplemented.
+US7–US11 are optional stories planned for Sprint 3. US7, US9, and US10 are
+merged into `dev`; US8 is implemented on a feature branch pending review and
+merge, and US11 remains unimplemented.
 US1–US6 remain the required project scope.
 
 Before selecting an optional story, agree on an owner, confirm the estimate,
@@ -184,16 +186,16 @@ Priority uses the same dependency-penalty rule as the required backlog.
 
 | ID | Optional story | Business value | Story points | Dependencies | Priority | Owner | Status |
 | --- | --- | ---: | ---: | --- | ---: | --- | --- |
-| US7 | Search and filter listings | 8 | 2 | US4 | 6 | Mason | Implemented on feature branch; review pending |
-| US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | TBD | Planned for Sprint 3; not implemented |
-| US9 | Update my display name | 5 | 2 | US2 | 3 | Mason | Implemented and tested on feature branch; review pending |
-| US10 | Browse listings across pages | 5 | 2 | US4 | 3 | TBD | Planned for Sprint 3; not implemented |
-| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | TBD | Planned for Sprint 3; blocked until US5 is merged |
+| US7 | Search and filter listings | 8 | 2 | US4 | 6 | Mason | Implemented and merged in PR #10 |
+| US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | Carlos Viramontes | Implemented on `us8-listing-details`; review and merge pending |
+| US9 | Update my display name | 5 | 2 | US2 | 3 | Mason | Implemented and merged in PR #11 |
+| US10 | Browse listings across pages | 5 | 2 | US4 | 3 | bbaaset | Implemented and merged in PR #14 |
+| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | TBD | Planned for Sprint 3; not implemented |
 
 The optional stories total 11 estimated points and are planned for Sprint 3.
-US7 and US9 have implementation work on feature branches; US8, US10, and
-US11 remain to be implemented. US11 depends on US5, which is implemented on
-`US5-and-US6` and waiting to be merged. Keep this optional scope separate from the 16-point required
+US7, US9, and US10 are merged into `dev`; US8 is implemented on a feature
+branch pending review, and US11 remains to be implemented. Keep this optional
+scope separate from the 16-point required
 baseline and the original Sprint 2 proposal.
 
 When an optional story is selected, record the added scope on that date.
@@ -301,8 +303,8 @@ Acceptance criteria:
 | Sprint | Scope | Planned points | Current evidence |
 | --- | --- | ---: | --- |
 | Sprint 1 | US1, US2, US3 | 9 | All three stories merged into dev |
-| Sprint 2 | US4, US5, US6 | 7 | US5/US6 are implemented on `US5-and-US6` (PR #13 under review); acceptance review remains; optional scope is planned for Sprint 3 |
-| Sprint 3 | Optional US7–US11 | 11 estimated | US7/US9 are on feature branches; US8/US10/US11 remain; US11 waits on US5 |
+| Sprint 2 | US4, US5, US6 | 7 | US5/US6 are merged in PR #13; US4 acceptance review remains |
+| Sprint 3 | Optional US7–US11 | 11 estimated | US7/US9/US10 are merged; US8 is implemented on a branch; US11 remains |
 
 The team coordinated through Teams messages. See the planning notes for
 recorded dates and participants. Do not treat chat coordination as evidence

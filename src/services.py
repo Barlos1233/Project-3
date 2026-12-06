@@ -167,6 +167,14 @@ def get_owned_listing(listing_id, user):
     return listing
 
 
+def get_listing(listing_id):
+    """Return a listing for its public detail page or report it missing."""
+    listing = get_listing_by_id(listing_id)
+    if listing is None:
+        raise ListingNotFoundError("Listing not found.")
+    return listing
+
+
 def update_listing(
     listing_id,
     user,

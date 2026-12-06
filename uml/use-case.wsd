@@ -12,6 +12,7 @@ rectangle "Campus Lost & Found" {
     usecase "Delete own listing" as Delete
     usecase "Mark own item as found" as Found
     usecase "Search and filter listings" as Search
+    usecase "View an individual listing" as ListingDetail
     usecase "Update own display name" as Profile
 }
 
@@ -23,5 +24,6 @@ User -- Edit
 User -- Delete
 User -- Found
 User -- Search
+User -- ListingDetail
 User -- Profile
 @enduml

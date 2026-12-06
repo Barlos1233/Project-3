@@ -23,6 +23,7 @@ from src.services import (
     authenticate_user,
     create_listing as create_listing_service,
     delete_listing as delete_listing_service,
+    get_listing,
     get_owned_listing,
     get_user_listings,
     mark_listing_found,
@@ -173,6 +174,17 @@ def my_listings():
     return render_template(
         "my_listings.html", listings=get_user_listings(g.user)
     )
+
+
+@bp.get("/listings/<int:listing_id>")
+@login_required
+def listing_detail(listing_id):
+    """US8: show the complete details for one catalog listing."""
+    try:
+        listing = get_listing(listing_id)
+    except ListingNotFoundError:
+        return render_template("listing_not_found.html"), 404
+    return render_template("listing_detail.html", listing=listing)
 
 
 @bp.route("/listings/<int:listing_id>/edit", methods=["GET", "POST"])
