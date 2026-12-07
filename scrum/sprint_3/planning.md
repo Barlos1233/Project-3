@@ -40,10 +40,13 @@ Keep optional work separate from the required 16-point baseline.
 ## Planning decisions and follow-up
 
 - US7 (PR #10), US9 (PR #11), US10 (PR #14), US8 (PR #16), and US11 (PR #17)
-  are all merged into `dev`. US5 is merged and US4 acceptance remains to be
-  confirmed.
+  are all merged into `dev`. At planning time, US5 was merged and US4
+  acceptance remained to be confirmed; see the post-sprint decision below.
 - Acceptance is recorded in the [Sprint 3 review](review.md). Work already
   completed on feature branches (US7, US9) was not double-counted.
+
+Post-sprint decision (December 2, 2026): Carlos confirmed that US4 catalog
+browsing requires login. Signed-out visitors are redirected to `/login`.
 
 ## Board evidence
 

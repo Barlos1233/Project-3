@@ -52,7 +52,7 @@ required, US7-US11 optional) are merged into `dev`.
 | US1: Register an account | Complete | PR #2; registration tests pass. |
 | US2: Log in and log out | Complete | PR #3; login/logout tests pass. |
 | US3: Create a lost item listing | Complete | PR #5; listing tests pass. |
-| US4: Browse lost item listings | Complete | PR #6; tests cover fields, Lost/Found status, newest-first order, and the empty state. The catalog requires login; this is the one open acceptance question. |
+| US4: Browse lost item listings | Complete | PR #6; tests cover fields, Lost/Found status, newest-first order, empty state, and login protection. Carlos confirmed on December 2 that catalog browsing requires login. |
 | US5: Edit and delete a listing | Complete | PR #13; owner-only edit and delete, with tests for other users and database failures. |
 | US6: Mark an item as found | Complete | PR #13; tests cover marking found, repeating it, and other users. |
 | US7: Search and filter listings | Complete (optional) | PR #10; `test_catalog_filters.py`. |
@@ -95,10 +95,12 @@ required, US7-US11 optional) are merged into `dev`.
 
 ## Known follow-ups
 
-- Confirm with the instructor whether the catalog should require login (US4).
 - Saving a bookmark redirects to the first catalog page and loses the current
   page and filters.
 - The database-failure branches of the bookmark routes are not tested.
+
+US4 access policy: Carlos confirmed on December 6, 2026, that catalog
+browsing requires login. Signed-out visitors are redirected to `/login`.
 
 ## Burndown
 

@@ -15,7 +15,11 @@ Notes:
   - The bookmark save redirects to the first catalog page and drops the page and filters, and the bookmark routes' database-failure branches are untested.
   - The US4 question (should the catalog require login) was raised in Sprint 2 and is still not confirmed with the instructor.
 - Actions for follow-up:
-  - Confirm the catalog login policy and the repository location and branch protection requirements with the instructor.
+  - Confirm the repository location and branch protection requirements with the instructor.
   - Keep the bookmark redirect and the missing failure-path tests as the first follow-up items if development continues.
   - Finish the team and self evaluation form before the deadline.
   - Run a final docker compose up --build from main after the release merge.
+
+Post-retrospective decision (December 2, 2026): Carlos confirmed that US4
+catalog browsing requires login. Signed-out visitors are redirected to
+`/login`.

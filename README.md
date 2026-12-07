@@ -16,7 +16,7 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US1: Register an account | Implemented and merged in PR #2 |
 | US2: Log in and log out | Implemented and merged in PR #3 |
 | US3: Create a lost item listing | Implemented and merged in PR #5 |
-| US4: Browse lost item listings | Implemented and merged in PR #6; acceptance review is pending on login policy |
+| US4: Browse lost item listings | Implemented and merged in PR #6; browsing requires login |
 | US5: Edit and delete a listing | Implemented and merged in PR #13 |
 | US6: Mark an item as found | Implemented and merged in PR #13 |
 | US7: Search and filter listings (Optional) | Implemented and merged in PR #10 |
@@ -26,8 +26,8 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US11: Save and manage bookmarked listings (Optional) | Implemented and merged in PR #17 |
 
 All eleven stories (US1-US6 required, US7-US11 optional) are merged into
-`dev`. The catalog requires users to log in; confirm that access rule during
-the US4 acceptance review. US9 updates the existing `User.name` field and
+`dev`. The catalog requires users to log in, as confirmed for US4 acceptance.
+US9 updates the existing `User.name` field and
 does not change account email or password. US11 adds a `bookmarks` table.
 
 ## Use case diagram
@@ -119,6 +119,8 @@ Acceptance criteria:
 3. Each listing displays whether the item is lost or found.
 4. Listings are displayed from newest to oldest.
 5. An appropriate message is displayed when no listings exist.
+6. Users must be logged in to browse the catalog; signed-out visitors are
+   redirected to the login page.
 
 ### US5: Edit and delete a listing
 
@@ -487,11 +489,10 @@ logging in are setup steps; the functionality under test is US3.
 | Each required listing field is blank | Field error appears; catalog remains empty | Passed for all five fields |
 | Anonymous visitor requests the form | Redirect to login | Passed |
 
-US4 checks now cover all displayed fields, both Lost and Found status,
-newest-first ordering, and the empty-catalog message. The Docker Compose
-HTTP smoke check also verified catalog content and the signed-out redirect.
-The remaining acceptance decision is whether catalog browsing should require
-login; signed-out visitors currently redirect to `/login`.
+US4 checks cover all displayed fields, both Lost and Found status,
+newest-first ordering, the empty-catalog message, and login protection. The
+Docker Compose HTTP smoke check verified catalog content and the signed-out
+redirect to `/login`.
 
 ### Search and filter tests
 
