@@ -1,6 +1,7 @@
 # Sprint 2 Planning - Listing management
 
-Status: Planning discussion started in Teams; detailed commitment pending.
+Status: US4, US5, and US6 are implemented and merged. The original planning
+record was incomplete; the completion update below records the final outcome.
 
 Recorded coordination exchange: December 2, 2026, 11:40 AM-12:09 PM, as
 displayed in Teams.
@@ -9,7 +10,7 @@ Participants visible in that exchange: Carlos Viramontes and Saran Sukumar.
 
 Evidence: [Team chat screenshot](../evidence/team-chat-2026-12-02-2.png).
 
-Sprint start/end dates: Pending.
+Sprint start/end dates: Not recorded during planning.
 
 Sprint goal: Finish the catalog and listing management, then check the
 application, documentation, tests, and Docker setup.
@@ -24,13 +25,10 @@ application, documentation, tests, and Docker setup.
 US1, US2, and US3 are implemented in dev. US4 already has catalog code from
 US3; check it against every acceptance criterion before marking it complete.
 
-Estimated capacity: Pending. Record each member's availability and agree on
-how much work the team can finish before committing to the sprint.
+Estimated capacity: Not recorded before implementation.
 
-Story owners: Confirm the exact story assignments in Teams. Saran agreed to
-continue with another story after checking dev and the Sprint 2 plan; the
-specific story was not identified in the recorded exchange. Do not assume an
-assignment for Trevor without confirmation.
+Story owners, confirmed from the completed work: Saran Sukumar handled
+US4; Trevor Strong handled US5 and US6.
 
 Points remaining at the start of this plan: 7.
 
@@ -53,6 +51,19 @@ formal meeting, a final capacity estimate, or a complete sprint commitment.
 
 Actual completion belongs in the sprint review. Leave future results pending
 until the work and the review have happened.
+
+## Completion update - December 6, 2026
+
+US4 merged in PR #6 on December 4. US5 and US6 merged in PR #13 on
+December 5. All 7 required points assigned to this sprint are implemented,
+leaving 0 required points remaining.
+
+Catalog browsing requires login. Signed-out visitors are redirected
+to `/login`.
+
+The dated entries below record earlier planning and implementation states.
+Missing planning dates and capacity estimates have not been reconstructed.
+
 
 ## December 3 update: US7
 

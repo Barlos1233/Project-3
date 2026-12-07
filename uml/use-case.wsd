@@ -7,6 +7,7 @@ rectangle "Campus Lost & Found" {
     usecase "Register account" as Register
     usecase "Log in / log out" as Authentication
     usecase "Browse listings" as Browse
+    usecase "Browse listings across pages" as Pages
     usecase "Create lost item listing" as Create
     usecase "Edit own listing" as Edit
     usecase "Delete own listing" as Delete
@@ -20,6 +21,7 @@ rectangle "Campus Lost & Found" {
 User -- Register
 User -- Authentication
 User -- Browse
+User -- Pages
 User -- Create
 User -- Edit
 User -- Delete

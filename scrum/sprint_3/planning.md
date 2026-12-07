@@ -1,16 +1,17 @@
 # Sprint 3 Planning - Optional stories
 
-Status: Sprint 3 scope is US7–US11, all merged. Meeting evidence and
-story-point capacity have not been recorded.
+Status: All five optional stories, US7–US11, are implemented and merged
+into `dev`.
 
-Method: Not recorded.
+Planning record: Story selection was coordinated through Teams and pull
+requests. A separate planning meeting date and participant list have not
+been verified.
 
-Recorded planning date: December 3, 2026. Exact time was not recorded.
+Team size: 5 members. A capacity estimate was not recorded before
+implementation.
 
-Participants: All teammates.
-
-Sprint goal: Plan, implement, review, and validate all five optional stories,
-US7 through US11, subject to team capacity and dependency completion.
+Sprint goal: Implement, review, and validate the five optional stories
+after the required functionality was available.
 
 | Order | Story | Points | Dependencies |
 | ---: | --- | ---: | --- |
@@ -21,32 +22,31 @@ US7 through US11, subject to team capacity and dependency completion.
 | 5 | US11: Save and manage bookmarked listings | 3 | US2, US4, US5 |
 | | **Planned total** | **11** | |
 
-Additional work: Review and integrate the existing US7 and US9 branch
-implementations; implement US8, US10, and US11.
+Implementation owners:
+- Mason Burrill: US7 and US9.
+- Carlos Viramontes: US8 and US11.
+- Abdalbaset Taher: US10.
 
-Team size: 5 members. The team's story-point capacity and availability were
-not recorded; confirm that 11 points fit before finalizing the commitment.
+The implementation dependencies are merged into `dev`. US7, US8, and
+US10 build on the catalog. US11 also uses listing ownership and deletion
+behavior.
 
-Dependencies: US9 depends on US2, which is complete. US7, US8, and US10 depend
-on US4; confirm its acceptance before completing those stories. US11 also
-depends on US5, which was not yet implemented in dev as of December 4, 2026.
-Complete these prerequisites before dependent work or revise the sprint
-commitment.
+The 11 optional points are tracked separately from the 16 required points.
 
-Planned optional points remaining: 11 at the start and 0 after Sprint 3 if
-all five stories are accepted. This is a target, not an actual result.
-Keep optional work separate from the required 16-point baseline.
+## Final outcome
 
-## Planning decisions and follow-up
+- US7 merged in PR #10.
+- US9 merged in PR #11.
+- US10 merged in PR #14.
+- US8 merged in PR #16.
+- US11 merged in PR #17.
 
-- US7 (PR #10), US9 (PR #11), US10 (PR #14), US8 (PR #16), and US11 (PR #17)
-  are all merged into `dev`. At planning time, US5 was merged and US4
-  acceptance remained to be confirmed; see the post-sprint decision below.
-- Acceptance is recorded in the [Sprint 3 review](review.md). Work already
-  completed on feature branches (US7, US9) was not double-counted.
+The [Sprint 3 review](review.md) records the outcomes. Work completed on
+earlier feature branches was not counted twice.
 
-Post-sprint decision (December 2, 2026): Carlos confirmed that US4 catalog
-browsing requires login. Signed-out visitors are redirected to `/login`.
+Current access policy: Catalog browsing requires login. Signed-out
+visitors are redirected to `/login`.
+
 
 ## Board evidence
 
