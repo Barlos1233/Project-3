@@ -88,3 +88,11 @@ feature-branch work; they are not Sprint 2 commitments. Keep the original
 7-point Sprint 2 required scope and 16-point project baseline unchanged.
 See [Sprint 3 planning](../sprint_3/planning.md) for the full scope and
 dependency gates.
+
+## Board evidence
+
+![Sprint 2 task board captured December 2, 2026](board.png)
+
+This is an in-progress snapshot: US1-US4 are marked completed, while US5
+and US6 are marked in progress. See the [Sprint 2 review](review.md) for the
+final sprint outcome.

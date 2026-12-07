@@ -50,5 +50,8 @@ browsing requires login. Signed-out visitors are redirected to `/login`.
 
 ## Board evidence
 
-The current [board image](board.png) is a placeholder, not a screenshot of
-the Sprint 3 task board. Replace it with actual board evidence when available.
+![Sprint 3 task board captured December 6, 2026](board.png)
+
+This snapshot shows US1-US7 and US9-US10 completed, with US8 and US11 still
+in progress at capture time. The [Sprint 3 review](review.md) records the
+final completion and merge outcome.
