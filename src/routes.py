@@ -121,8 +121,7 @@ def create_listing():
             current_app.logger.exception(
                 "Listing database operation failed"
             )
-            flash("Listing creation is temporarily unavailable.")
-            return render_template("create_listing.html", form=form), 503
+            return "Listing creation is temporarily unavailable.", 503
         else:
             # Return to the catalog, where the newly saved item is displayed.
             flash(f'"{listing.title}" was created.')
@@ -257,10 +256,7 @@ def edit_listing(listing_id):
             current_app.logger.exception(
                 "Listing update database operation failed"
             )
-            flash("Listing update is temporarily unavailable.")
-            return render_template(
-                "edit_listing.html", form=form, listing=listing
-            ), 503
+            return "Listing update is temporarily unavailable.", 503
         else:
             flash(f'"{form.title.data}" was updated.')
             return redirect(url_for("main.my_listings"))

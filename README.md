@@ -6,7 +6,7 @@ Campus Lost & Found helps students, faculty, and staff report and recover
 lost belongings on campus. Users can create lost-item listings, browse the
 catalog, and eventually update their own listings when items are found.
 
-Repository: [Project-3](https://github.com/Barlos1233/Project-3).
+Repository: [Project-3](https://github.com/msu-denver/Project-3).
 The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 
 ## Current progress
@@ -26,9 +26,9 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US11: Save and manage bookmarked listings (Optional) | Implemented and merged in PR #17 |
 
 All eleven stories (US1-US6 required, US7-US11 optional) are merged into
-`dev`. The catalog requires users to log in, as confirmed for US4 acceptance.
-US9 updates the existing `User.name` field and
-does not change account email or password. US11 adds a `bookmarks` table.
+`dev`. Catalog browsing requires login. Signed-out visitors are redirected
+to `/login`. US9 updates the existing `User.name` field without changing
+email or password. US11 adds a `bookmarks` table.
 
 ## Use case diagram
 
@@ -39,6 +39,7 @@ flowchart LR
         Register((Register account))
         Auth((Log in / log out))
         Browse((Browse listings))
+        Pages((Browse listings across pages))
         Create((Create listing))
         Manage((Edit / delete own listing))
         Found((Mark own item found))
@@ -50,6 +51,7 @@ flowchart LR
     CampusUser --- Register
     CampusUser --- Auth
     CampusUser --- Browse
+    CampusUser --- Pages
     CampusUser --- Create
     CampusUser --- Manage
     CampusUser --- Found
@@ -59,8 +61,8 @@ flowchart LR
     CampusUser --- Profile
 ```
 
-The diagram retains all required stories (US1–US6) and shows optional
-features US7–US11, including US8 and US11 implementations pending merge.
+The diagram shows all six required stories (US1–US6) and all five optional
+stories (US7–US11). Their implementations are merged into `dev`.
 
 PlantUML source: [uml/use-case.wsd](uml/use-case.wsd).
 
@@ -114,7 +116,7 @@ missing belongings.
 
 Acceptance criteria:
 
-1. Users can view all published listings.
+1. Signed-in users can view all published listings across catalog pages.
 2. Each listing displays the item name, description, location, category, and date lost.
 3. Each listing displays whether the item is lost or found.
 4. Listings are displayed from newest to oldest.
@@ -176,45 +178,24 @@ even if two stories have the same priority score.
 
 ## Optional stretch backlog
 
-merged into `dev`; US8 and US11 are implemented on separate feature branches
-pending review and merge.
+US7–US11 are optional stories implemented and merged into `dev`.
 US1–US6 remain the required project scope.
 
-Before selecting an optional story, agree on an owner, confirm the estimate,
-and add the work to the sprint plan. Required work takes priority.
-
-The business values and estimates below are proposed planning values.
-Priority uses the same dependency-penalty rule as the required backlog.
+The optional stories total 11 estimated points, tracked separately from
+the 16 required points. Priority uses the same dependency-penalty rule
+as the required backlog.
 
 | ID | Optional story | Business value | Story points | Dependencies | Priority | Owner | Status |
 | --- | --- | ---: | ---: | --- | ---: | --- | --- |
 | US7 | Search and filter listings | 8 | 2 | US4 | 6 | Mason | Implemented and merged in PR #10 |
-| US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | Carlos Viramontes | Implemented on `us8-listing-details`; review and merge pending |
+| US8 | View an individual listing | 6 | 2 | US3, US4 | 4 | Carlos Viramontes | Implemented and merged in PR #16 |
 | US9 | Update my display name | 5 | 2 | US2 | 3 | Mason | Implemented and merged in PR #11 |
-| US10 | Browse listings across pages | 5 | 2 | US4 | 3 | bbaaset | Implemented and merged in PR #14 |
-| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | Carlos Viramontes | Implemented on `us11-bookmarks`; review and merge pending |
+| US10 | Browse listings across pages | 5 | 2 | US4 | 3 | Abdalbaset Taher | Implemented and merged in PR #14 |
+| US11 | Save and manage bookmarked listings | 6 | 3 | US2, US4, US5 | 4 | Carlos Viramontes | Implemented and merged in PR #17 |
 
-The optional stories total 11 estimated points and are planned for Sprint 3.
-US7, US9, and US10 are merged into `dev`; US8 and US11 are implemented on
-feature branches pending review. US11 depends on US2, US4, and US5; US5 is
-merged, and the US4 acceptance review remains. Keep this optional
-scope separate from the 16-point required
-baseline and the original Sprint 2 proposal.
+See the Sprint 3 review for the recorded outcomes. Earlier planning
+and validation notes remain dated historical records.
 
-When an optional story is selected, record the added scope on that date.
-Keep the original project baseline and previously recorded sprint results.
-
-Status meanings:
-
-- Not selected: available idea with no current commitment.
-- Selected: assigned to an owner and included in the sprint plan.
-- Planned for Sprint 3: included in the Sprint 3 scope; capacity and
-  dependency gates still need confirmation.
-- In progress: implementation or testing is underway.
-- Implemented on feature branch: code and tests exist, but review and merge
-  into `dev` are still pending.
-- Complete: acceptance criteria pass, tests pass, and the reviewed pull
-  request has been merged into dev.
 
 ### US7: Search and filter listings (Optional)
 
@@ -375,7 +356,14 @@ classDiagram
         +datetime created_at
         +datetime updated_at
     }
+   class Bookmark {
+        +int user_id
+        +int listing_id
+        +datetime created_at
+    }
     User "1" --> "0..*" Listing : owns
+    User "1" --> "0..*" Bookmark : saves
+    Listing "1" --> "0..*" Bookmark : bookmarked by
 ```
 
 PlantUML source: [uml/class.wsd](uml/class.wsd).
@@ -446,11 +434,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m flake8 --jobs=1 src tests
 ```
 
-Latest automated validation (December 6, 2026, `dev` after all eleven stories
-merged): **140 tests passed**, Flake8 passed, and application-only statement
-coverage was approximately **92%**. These checks used an isolated SQLite
-database. They do not establish that a live Docker/PostgreSQL deployment has
-passed its manual checks; those were run separately (see below).
+Latest automated validation (December 6, 2026, final cleanup):
+**142 tests passed**, Flake8 passed, and application-only statement coverage
+was approximately **93%**. These checks used an isolated SQLite database.
+Docker/PostgreSQL deployment checks are recorded separately.
 
 | Test file | Tests | Covers |
 | --- | ---: | --- |
@@ -464,7 +451,8 @@ passed its manual checks; those were run separately (see below).
 | `test_profile.py` | 18 | US9 |
 | `test_pagination.py` | 36 | US10 |
 | `test_bookmarks.py` | 9 | US11 |
-| **Total** | **140** | |
+| `test_listing_failures.py` | 2 | US3 and US5 database failures and rollback |
+| **Total** | **142** | |
 
 ### White-box test
 
@@ -538,6 +526,11 @@ missing listings return 404; "My listings" shows only the user's own listings,
 newest first with a stable tie-break; and database failures keep the record
 unchanged and show a friendly error.
 
+Additional regression tests in `tests/test_listing_failures.py` exercise
+failed writes and rollback for listing creation and editing. Both return
+a helpful 503 response without querying the unavailable database again,
+and existing saved data remains unchanged.
+
 ### Listing detail tests
 
 File: [tests/test_listing_detail.py](tests/test_listing_detail.py).
@@ -595,5 +588,5 @@ The course assignment requires at least two sprints, ceremony records,
 a final progress report, and individual self/team evaluations.
 
 The assignment specifies a public repository under the `msu-denver`
-organization. Confirm the team's repository location with the instructor;
-the current repository is under `Barlos1233`.
+organization. 
+The project repository is public under the msu-denver organization.

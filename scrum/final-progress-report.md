@@ -39,8 +39,8 @@ required, US7-US11 optional) are merged into `dev`.
 - Completed: US7 (PR #10, 2 points), US9 (PR #11, 2), US10 (PR #14, 2),
   US8 (PR #16, 2), and US11 (PR #17, 3), totaling 11 points. These are
   tracked separately from the 16-point required baseline.
-- Quality: 140 tests pass, Flake8 is clean, and application-only coverage is
-  approximately 92%.
+- Quality: 142 tests pass, Flake8 is clean, and application-only coverage is
+  approximately 93%.
 - Notes: [planning](sprint_3/planning.md), [review](sprint_3/review.md),
   [retrospective](sprint_3/retrospective.md), and
   [daily scrums](sprint_3/daily_scrums.md).
@@ -52,7 +52,7 @@ required, US7-US11 optional) are merged into `dev`.
 | US1: Register an account | Complete | PR #2; registration tests pass. |
 | US2: Log in and log out | Complete | PR #3; login/logout tests pass. |
 | US3: Create a lost item listing | Complete | PR #5; listing tests pass. |
-| US4: Browse lost item listings | Complete | PR #6; tests cover fields, Lost/Found status, newest-first order, empty state, and login protection. Carlos confirmed on December 2 that catalog browsing requires login. |
+| US4: Browse lost item listings | Complete | PR #6; tests cover listing fields, Lost/Found status, newest-first order, empty state, and login protection. Catalog browsing requires login. |
 | US5: Edit and delete a listing | Complete | PR #13; owner-only edit and delete, with tests for other users and database failures. |
 | US6: Mark an item as found | Complete | PR #13; tests cover marking found, repeating it, and other users. |
 | US7: Search and filter listings | Complete (optional) | PR #10; `test_catalog_filters.py`. |
@@ -84,10 +84,10 @@ required, US7-US11 optional) are merged into `dev`.
 
 ## Final validation (December 6, 2026)
 
-- Full automated suite on `dev`: 140 tests passed.
+- Full automated suite after final cleanup: 142 tests passed.
 - Flake8: passed.
-- Application-only statement coverage: about 92% (about 97% when the test
-  files are included). The report is in `htmlcov/index.html`.
+- Application-only statement coverage: approximately 93%.
+  The complete report is in `htmlcov/index.html`.
 - These checks use an isolated SQLite database. Docker Compose with
   PostgreSQL was exercised by hand for US8, US9, US10, and US11; a final
   `docker compose up --build` from `main` is the last deployment check after
@@ -99,8 +99,8 @@ required, US7-US11 optional) are merged into `dev`.
   page and filters.
 - The database-failure branches of the bookmark routes are not tested.
 
-US4 access policy: Carlos confirmed on December 6, 2026, that catalog
-browsing requires login. Signed-out visitors are redirected to `/login`.
+Current access policy: Catalog browsing requires login. Signed-out
+visitors are redirected to `/login`.
 
 ## Burndown
 

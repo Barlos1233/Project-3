@@ -10,4 +10,5 @@ Notes:
 - Quality: the suite grew from 91 tests at the end of Sprint 2 to 140 tests with every optional story on dev (US7 58, US9 76, US10 127, US8 131, US11 136, plus follow-up tests). Flake8 is clean and application-only coverage is about 92% (isolated SQLite database; this does not verify a live Docker/PostgreSQL deployment). Docker Compose with PostgreSQL was exercised by hand for US8, US9, US10, and US11.
 - Demo: pagination was checked in the browser with 25 seeded listings (page links, filters preserved across pages, invalid page number, page past the end, and a search with no matches).
 - Known follow-ups (not blocking): saving a bookmark redirects to the first catalog page and loses the current page and filters; the database-failure branches of the bookmark routes have no tests.
-- Post-review decision (December 2, 2026): Carlos confirmed that US4 catalog browsing requires login. Signed-out visitors are redirected to `/login`.
+- Current access policy: Catalog browsing requires login. Signed-out
+  visitors are redirected to `/login`.

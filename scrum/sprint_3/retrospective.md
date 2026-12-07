@@ -11,15 +11,13 @@ Notes:
   - Features were tried by hand as well as by tests (seeded demo data, Docker Compose with PostgreSQL), which caught setup mistakes the unit tests cannot see.
 - What could be improved:
   - US8, US10, and US11 were all merged on the last day, so the final documentation was updated late and the dev-to-main pull request had to wait for it.
-  - Sprint 3 capacity and the exact planning meeting time were never recorded, and the board image in the planning notes is still a placeholder.
+   - Sprint 3 capacity and the exact planning meeting time were not recorded. Board screenshots were added late in PR #19.
   - The bookmark save redirects to the first catalog page and drops the page and filters, and the bookmark routes' database-failure branches are untested.
-  - The US4 question (should the catalog require login) was raised in Sprint 2 and is still not confirmed with the instructor.
+    - The catalog login requirement was left unclear in the documentation until the final cleanup.
 - Actions for follow-up:
-  - Confirm the repository location and branch protection requirements with the instructor.
+  - Confirm that the instructor has access to the repository.
   - Keep the bookmark redirect and the missing failure-path tests as the first follow-up items if development continues.
   - Finish the team and self evaluation form before the deadline.
   - Run a final docker compose up --build from main after the release merge.
 
-Post-retrospective decision (December 2, 2026): Carlos confirmed that US4
-catalog browsing requires login. Signed-out visitors are redirected to
-`/login`.
+Current access policy: Catalog browsing requires login. Signed-out visitors are redirected to `/login`.
