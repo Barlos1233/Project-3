@@ -1,7 +1,7 @@
 # Sprint 3 Planning - Optional stories
 
-Status: Sprint 3 scope is US7–US11. Meeting evidence and story-point
-capacity have not been recorded.
+Status: Sprint 3 scope is US7–US11, all merged. Meeting evidence and
+story-point capacity have not been recorded.
 
 Method: Not recorded.
 
@@ -39,13 +39,11 @@ Keep optional work separate from the required 16-point baseline.
 
 ## Planning decisions and follow-up
 
-- US7 (PR #10), US9 (PR #11), and US10 (PR #14) are merged into `dev`.
-- US8 is implemented on `us8-listing-details`, pending review and merge.
-- US11 is implemented on `us11-bookmarks`, pending review and merge. US5 is
-  merged and US4 acceptance remains to be confirmed.
-- Confirm story owners and capacity with the team.
-- Record acceptance in the Sprint 3 review. Do not double-count work already
-  completed on feature branches.
+- US7 (PR #10), US9 (PR #11), US10 (PR #14), US8 (PR #16), and US11 (PR #17)
+  are all merged into `dev`. US5 is merged and US4 acceptance remains to be
+  confirmed.
+- Acceptance is recorded in the [Sprint 3 review](review.md). Work already
+  completed on feature branches (US7, US9) was not double-counted.
 
 ## Board evidence
 

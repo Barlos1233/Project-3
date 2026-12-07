@@ -1,4 +1,4 @@
-# Defines accounts and lost-item listings. Author: Mason, Copilot
+# Defines accounts, lost-item listings, and bookmarks. Author: Mason, Copilot
 
 from datetime import datetime, timezone
 

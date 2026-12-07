@@ -20,16 +20,15 @@ The original course requirements are in [ASSIGNMENT.md](ASSIGNMENT.md).
 | US5: Edit and delete a listing | Implemented and merged in PR #13 |
 | US6: Mark an item as found | Implemented and merged in PR #13 |
 | US7: Search and filter listings (Optional) | Implemented and merged in PR #10 |
-| US8: View an individual listing (Optional) | Implemented on `us8-listing-details`; review and merge pending |
+| US8: View an individual listing (Optional) | Implemented and merged in PR #16 |
 | US9: Update my display name (Optional) | Implemented and merged in PR #11 |
 | US10: Browse listings across pages (Optional) | Implemented and merged in PR #14 |
-| US11: Save and manage bookmarked listings (Optional) | Implemented on `us11-bookmarks`; review and merge pending |
+| US11: Save and manage bookmarked listings (Optional) | Implemented and merged in PR #17 |
 
-The current catalog requires users to log in. Confirm that access rule during
-the US4 acceptance review. US5–US7, US9, and US10 are merged into `dev`. US8
-is implemented on `us8-listing-details`, pending review and merge. US9
-updates the existing `User.name` field and does not change account email or
-password. US11 is implemented on `us11-bookmarks`, pending review and merge.
+All eleven stories (US1-US6 required, US7-US11 optional) are merged into
+`dev`. The catalog requires users to log in; confirm that access rule during
+the US4 acceptance review. US9 updates the existing `User.name` field and
+does not change account email or password. US11 adds a `bookmarks` table.
 
 ## Use case diagram
 
@@ -305,19 +304,19 @@ Acceptance criteria:
 | Sprint | Scope | Planned points | Current evidence |
 | --- | --- | ---: | --- |
 | Sprint 1 | US1, US2, US3 | 9 | All three stories merged into dev |
-| Sprint 2 | US4, US5, US6 | 7 | US5/US6 are merged in PR #13; US4 acceptance review remains |
-| Sprint 3 | Optional US7–US11 | 11 estimated | US7/US9/US10 are merged; US8 and US11 are implemented on branches |
+| Sprint 2 | US4, US5, US6 | 7 | All three merged (PR #6, PR #13); 7 of 7 points |
+| Sprint 3 | Optional US7–US11 | 11 estimated | All five merged (PRs #10, #11, #14, #16, #17); 11 of 11 points |
 
 The team coordinated through Teams messages. See the planning notes for
 recorded dates and participants. Do not treat chat coordination as evidence
 that an unrecorded formal meeting occurred. Capacity and remaining planning
 details should be agreed and recorded by the team.
 
-Actual remaining points are **16 at the start** and **7 after Sprint 1**.
-Zero remaining after Sprint 2 is a target until that work is accepted.
-US7–US11 add 11 optional points; they do not change the required-story
-baseline or historical burndown. Their proposed Sprint 3 plan is documented in
-[scrum/sprint_3/planning.md](scrum/sprint_3/planning.md).
+Actual remaining points are **16 at the start**, **7 after Sprint 1**, and
+**0 after Sprint 2**. The optional stories US7-US11 (11 points) were completed
+in Sprint 3; they do not change the required-story baseline or the burndown.
+See [scrum/sprint_3/planning.md](scrum/sprint_3/planning.md) for the plan and
+[scrum/sprint_3/review.md](scrum/sprint_3/review.md) for the outcome.
 
 ![Project burndown chart](pics/burndown.png)
 
@@ -386,7 +385,7 @@ PlantUML source: [uml/class.wsd](uml/class.wsd).
 - `forms.py`, `routes.py`, and templates handle user input and pages.
 - `services.py` handles account and listing business rules.
 - `repositories.py` reads and writes database records.
-- `models.py` defines User and Listing; `extensions.py` shares database and
+- `models.py` defines User, Listing, and Bookmark; `extensions.py` shares database and
   CSRF extensions.
 
 The app uses presentation, business logic, and data access layers.
@@ -397,7 +396,7 @@ tests use isolated in-memory SQLite databases, not the development database.
 
 | Method | Route | Purpose |
 | --- | --- | --- |
-| GET | `/` | Show the signed-in catalog with optional text, category, and status filters |
+| GET | `/` | Show the signed-in catalog (10 listings per page) with optional text, category, status filters, and `page` |
 | GET, POST | `/register` | Register an account |
 | GET, POST | `/login` | Authenticate a user |
 | POST | `/logout` | Log out |
@@ -407,6 +406,10 @@ tests use isolated in-memory SQLite databases, not the development database.
 | GET, POST | `/listings/<id>/edit` | Edit an owned listing |
 | POST | `/listings/<id>/delete` | Delete an owned listing |
 | POST | `/listings/<id>/found` | Mark an owned listing as found |
+| GET | `/listings/<id>` | Show one listing's details |
+| GET | `/bookmarks` | Show the signed-in user's saved listings |
+| POST | `/listings/<id>/bookmark` | Save a listing |
+| POST | `/bookmarks/<id>/remove` | Remove a saved listing |
 | GET | `/health` | Check the database connection |
 
 ## Run locally with Docker
@@ -441,10 +444,25 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m flake8 --jobs=1 src tests
 ```
 
-Automated validation of this cleanup on December 2, 2026: **37 tests passed**,
-Flake8 passed, and application-only statement coverage was approximately
-**92%**. These checks used an isolated SQLite database. They do not establish
-that a live Docker/PostgreSQL deployment has passed its manual checks.
+Latest automated validation (December 6, 2026, `dev` after all eleven stories
+merged): **140 tests passed**, Flake8 passed, and application-only statement
+coverage was approximately **92%**. These checks used an isolated SQLite
+database. They do not establish that a live Docker/PostgreSQL deployment has
+passed its manual checks; those were run separately (see below).
+
+| Test file | Tests | Covers |
+| --- | ---: | --- |
+| `test_registration.py` | 15 | US1 |
+| `test_login.py` | 13 | US2 |
+| `test_whitebox.py`, `test_blackbox.py` | 1 + 8 | US3 |
+| `test_app.py` | 1 | App factory and health check |
+| `test_listing_management.py` | 14 | US5, US6 |
+| `test_catalog_filters.py` | 21 | US4, US7 |
+| `test_listing_detail.py` | 4 | US8 |
+| `test_profile.py` | 18 | US9 |
+| `test_pagination.py` | 36 | US10 |
+| `test_bookmarks.py` | 9 | US11 |
+| **Total** | **140** | |
 
 ### White-box test
 
@@ -484,7 +502,7 @@ filters, combined filters, newest-first ordering, empty results, and
 clearing filters. They also check login protection, invalid input, and
 database-error handling.
 
-Automated validation on December 3, 2026: 58 tests passed, Flake8 passed,
+Validation when US7 merged (December 3, 2026): 58 tests passed, Flake8 passed,
 and application-only statement coverage was approximately 93%.
 These tests used an isolated SQLite database.
 
@@ -499,7 +517,7 @@ input without changing the saved name, persistence after logging out and
 back in, CSRF validation, attempts to change another user's account or
 credentials, and database failure handling.
 
-Automated validation on December 4, 2026: **76 tests passed**, Flake8 passed,
+Validation when US9 merged (December 4, 2026): **76 tests passed**, Flake8 passed,
 and application-only statement coverage was **93%**.
 
 Docker/PostgreSQL verification on December 4 exercised registration, login,
@@ -507,6 +525,49 @@ invalid and valid name changes, and persistence after logout/login through
 HTTP requests. The existing email/password still authenticated, the
 containers were healthy, and temporary test data was removed. This was an
 HTTP smoke test, not a browser test.
+
+### Listing management tests
+
+File: [tests/test_listing_management.py](tests/test_listing_management.py).
+
+These tests cover US5 and US6: owners can edit, delete, and mark their own
+listings as found (marking twice is harmless); other users and signed-out
+visitors cannot; invalid edits are rejected without changing the record;
+missing listings return 404; "My listings" shows only the user's own listings,
+newest first with a stable tie-break; and database failures keep the record
+unchanged and show a friendly error.
+
+### Listing detail tests
+
+File: [tests/test_listing_detail.py](tests/test_listing_detail.py).
+
+These tests cover US8: catalog entries link to a stable detail page, the
+page shows the listing's current status, signed-out visitors are redirected
+to login, and a missing or deleted listing shows a helpful 404 page.
+
+### Pagination tests
+
+File: [tests/test_pagination.py](tests/test_pagination.py).
+
+These tests cover US10: at most 10 listings per page (boundary cases at 10
+and 11 listings), previous/next controls on the first, middle, and last pages,
+newest-first order with a stable tie-break so no listing repeats or is
+skipped, search and filters preserved in page links, invalid page values
+(HTTP 400) and out-of-range pages (HTTP 404) with a link back to page one,
+and the empty catalog.
+
+### Bookmark tests
+
+File: [tests/test_bookmarks.py](tests/test_bookmarks.py).
+
+These tests cover US11: saving a listing, repeated saves without duplicates,
+persistence after logging out and back in, current listing data on the
+bookmarks page, removing a bookmark without deleting the listing, users being
+unable to view or remove another user's bookmark, login protection, saving a
+missing listing, and bookmarks being removed when their listing is deleted.
+
+Manual end-to-end checks of US8, US10, and US11 were also run against the
+Docker Compose PostgreSQL database; temporary test records were removed.
 
 ### Generate coverage
 
