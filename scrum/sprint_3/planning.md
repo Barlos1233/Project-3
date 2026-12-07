@@ -7,8 +7,9 @@ Planning record: Story selection was coordinated through Teams and pull
 requests. A separate planning meeting date and participant list have not
 been verified.
 
-Team size: 5 members. A capacity estimate was not recorded before
-implementation.
+Sprint start/end dates: December 3, 2026 (planning) to December 6, 2026 (sprint review).
+
+Team size: 5 members. No point-based capacity estimate was made; 11 points were committed and 11 were completed.
 
 Sprint goal: Implement, review, and validate the five optional stories
 after the required functionality was available.

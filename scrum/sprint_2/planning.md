@@ -10,7 +10,7 @@ Participants visible in that exchange: Carlos Viramontes and Saran Sukumar.
 
 Evidence: [Team chat screenshot](../evidence/team-chat-2026-12-02-2.png).
 
-Sprint start/end dates: Not recorded during planning.
+Sprint start/end dates: December 2, 2026 (planning chat) to December 6, 2026 (sprint review).
 
 Sprint goal: Finish the catalog and listing management, then check the
 application, documentation, tests, and Docker setup.
@@ -25,7 +25,7 @@ application, documentation, tests, and Docker setup.
 US1, US2, and US3 are implemented in dev. US4 already has catalog code from
 US3; check it against every acceptance criterion before marking it complete.
 
-Estimated capacity: Not recorded before implementation.
+Estimated capacity: 5 team members. No point-based capacity estimate was made; 7 points were committed and 7 were completed.
 
 Story owners, confirmed from the completed work: Saran Sukumar handled
 US4; Trevor Strong handled US5 and US6.
