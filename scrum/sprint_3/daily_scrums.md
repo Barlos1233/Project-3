@@ -1,9 +1,3 @@
-# 99/99/99-99:99
-
-Participants: 
-
-Notes...
-
 ## Daily scrum - December 6, 2026
 
 Participants: Carlos Viramontes
@@ -25,18 +19,6 @@ Participants: Carlos Viramontes
 - Next: review and merge `us8-listing-details`; US11 remains optional work.
 - Blockers: none identified.
 
-# 99/99/99-99:99
-
-Participants: 
-
-Notes...
-
-# 99/99/99-99:99
-
-Participants: 
-
-Notes...
-
 ## Daily scrum - December 6, 2026
 
 Participants: Carlos Viramontes
@@ -55,3 +37,15 @@ Participants: Carlos Viramontes
 - Next: review and merge `us11-bookmarks`.
 - Blockers: none identified.
 
+## Daily scrum - December 6, 2026
+
+Participants: Abdalbaset Taher
+
+- Implemented US10 (catalog pagination, 10 listings per page) with stable
+  newest-first ordering, filters preserved in page links, and friendly
+  messages for invalid and out-of-range pages; merged as PR #14.
+- Reviewed US8 (PR #16) and US11 (PR #17) and wrote the review comments.
+- Wrote the Sprint 2 review, retrospective, and daily scrums (PR #18).
+- Next: finish the Sprint 3 review and final documentation, then a second
+  review of the dev-to-main pull request (#15).
+- Blockers: none identified.

@@ -1,3 +1,5 @@
+# Tests the individual listing detail page (US8). Author: Carlos
+
 from datetime import date
 
 from src.extensions import db
