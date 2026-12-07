@@ -23,8 +23,7 @@ Sprint goal: Let users register, log in, and report lost items.
 Additional work: Set up the Flask application, PostgreSQL, Docker Compose,
 templates, and the main/dev branch workflow.
 
-Team size: 5 members. The estimated sprint capacity and availability were
-not recorded; team size is not a story-point capacity estimate.
+Team size: 5 members. No point-based capacity estimate was made; 9 points were committed and 9 were completed.
 
 Dependencies: Complete US1 before US2, and US2 before US3.
 

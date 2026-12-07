@@ -1,0 +1,8 @@
+<!-- Shows a missing listing message. Author: Carlos Viramontes -->
+{% extends "base.html" %}
+{% block title %}Listing not found - Campus Lost &amp; Found{% endblock %}
+{% block content %}
+<h1>Listing not found</h1>
+<p>This listing may have been deleted or may no longer be available.</p>
+<p><a href="{{ url_for('index') }}">Return to catalog</a></p>
+{% endblock %}

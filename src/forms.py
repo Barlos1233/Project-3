@@ -1,4 +1,4 @@
-# Checks registration, login, and listing forms. Author: Mason, Baset, Copilot
+# Checks account and listing forms. Author: Mason, Baset, Copilot
 
 from flask_wtf import FlaskForm
 from wtforms import (
@@ -79,3 +79,20 @@ class ListingForm(FlaskForm):
         format="%Y-%m-%d",
     )
     submit = SubmitField("Create listing")
+
+
+class DisplayNameForm(FlaskForm):
+    """Check the new display name."""
+
+    name = StringField(
+        "Display name",
+        filters=[clean_text],
+        validators=[DataRequired(), Length(min=1, max=100)],
+    )
+    submit = SubmitField("Save name")
+
+
+class EditListingForm(ListingForm):
+    """Reuse the listing fields and validation for editing (US5)."""
+
+    submit = SubmitField("Save changes")

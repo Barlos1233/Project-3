@@ -1,4 +1,4 @@
-# Defines accounts and lost-item listings. Author: Mason, Copilot
+# Defines accounts, lost-item listings, and bookmarks. Author: Mason, Copilot
 
 from datetime import datetime, timezone
 
@@ -20,6 +20,9 @@ class User(db.Model):
         db.DateTime(timezone=True),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
+    )
+    bookmarks = db.relationship(
+        "Bookmark", back_populates="user", cascade="all, delete-orphan"
     )
 
     def set_password(self, password):
@@ -66,3 +69,31 @@ class Listing(db.Model):
     # Expose the associated account as listing.owner and its reports as
     # user.listings.
     owner = db.relationship("User", backref="listings")
+    bookmarks = db.relationship(
+        "Bookmark", back_populates="listing", cascade="all, delete-orphan"
+    )
+
+
+class Bookmark(db.Model):
+    """Associate one user with a listing they saved for later."""
+
+    __tablename__ = "bookmarks"
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    listing_id = db.Column(
+        db.Integer,
+        db.ForeignKey("listings.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+    )
+
+    user = db.relationship("User", back_populates="bookmarks")
+    listing = db.relationship("Listing", back_populates="bookmarks")

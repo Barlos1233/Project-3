@@ -1,1 +1,36 @@
-<!-- Placeholder for editing listings. Author: Project Team -->
+<!-- Lost-item edit form for US5. Author: Project Team -->
+{% extends "base.html" %}
+{% block title %}Edit listing - Campus Lost &amp; Found{% endblock %}
+{% block content %}
+<h1>Edit listing</h1>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <p>
+    {{ form.title.label }}<br>
+    {{ form.title(size=40) }}
+    {% for error in form.title.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <p>
+    {{ form.description.label }}<br>
+    {{ form.description(rows=5, cols=40) }}
+    {% for error in form.description.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <p>
+    {{ form.category.label }}<br>
+    {{ form.category(size=40) }}
+    {% for error in form.category.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <p>
+    {{ form.location.label }}<br>
+    {{ form.location(size=40) }}
+    {% for error in form.location.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  <p>
+    {{ form.date_lost.label }}<br>
+    {{ form.date_lost() }}
+    {% for error in form.date_lost.errors %}<span role="alert">{{ error }}</span>{% endfor %}
+  </p>
+  {{ form.submit() }}
+  <a href="{{ url_for('main.my_listings') }}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,19 @@
+<!-- Shows one listing's details. Author: Carlos Viramontes -->
+{% extends "base.html" %}
+{% block title %}{{ listing.title }} - Campus Lost &amp; Found{% endblock %}
+{% block content %}
+<h1>{{ listing.title }}</h1>
+<dl>
+  <dt>Description</dt>
+  <dd>{{ listing.description }}</dd>
+  <dt>Category</dt>
+  <dd>{{ listing.category }}</dd>
+  <dt>Location</dt>
+  <dd>{{ listing.location }}</dd>
+  <dt>Date lost</dt>
+  <dd>{{ listing.date_lost }}</dd>
+  <dt>Status</dt>
+  <dd>{{ listing.status }}</dd>
+</dl>
+<p><a href="{{ url_for('index') }}">Back to catalog</a></p>
+{% endblock %}

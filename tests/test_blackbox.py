@@ -1,6 +1,11 @@
 # Tests listing creation through the web pages. Author: Project Team
 
+from datetime import date
+
 import pytest
+
+from src.extensions import db
+from src.models import Listing, User
 
 
 CREDENTIALS = {"email": "mason@example.com", "password": "CampusTest123!"}
@@ -53,6 +58,36 @@ def test_logged_in_user_can_create_listing_and_see_catalog(
     assert b"Central Library" in catalog.data
     assert b"2026-12-01" in catalog.data
     assert b"Status: Lost" in catalog.data
+
+
+def test_catalog_renders_found_status_and_all_listing_details(
+    client, signed_in_user
+):
+    """The US4 catalog shows all required details for a found listing."""
+    owner = User.query.filter_by(email=CREDENTIALS["email"]).one()
+    db.session.add(Listing(
+        user_id=owner.id,
+        title="Found catalog item",
+        description="A distinctive blue cover",
+        category="Books",
+        location="Main Library",
+        date_lost=date(2026, 12, 1),
+        status="Found",
+    ))
+    db.session.commit()
+
+    response = client.get("/")
+
+    assert response.status_code == 200
+    for detail in (
+        b"Found catalog item",
+        b"A distinctive blue cover",
+        b"Category: Books",
+        b"Location: Main Library",
+        b"Date lost: 2026-12-01",
+        b"Status: Found",
+    ):
+        assert detail in response.data
 
 
 @pytest.mark.parametrize("field_name", [

@@ -14,6 +14,9 @@
         <span>{{ g.user.name }}</span>
         <a href="{{ url_for('index') }}">Catalog</a>
         <a href="{{ url_for('main.create_listing') }}">Create listing</a>
+        <a href="{{ url_for('main.profile') }}">Edit profile</a>
+        <a href="{{ url_for('main.my_listings') }}">My listings</a>
+        <a href="{{ url_for('main.bookmarks') }}">Bookmarks</a>
         <form method="post" action="{{ url_for('main.logout') }}"
               style="display:inline">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
